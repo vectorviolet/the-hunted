@@ -111,6 +111,9 @@ visibility: Public once the page is ready (the owner's step).
 # Repo-relative paths (checked to exist).
 media:
   cover: docs/store/cover.png # 630x500; the live page uses candidates/a-menu-scene.png
+  banner: null # the page has no banner
+  banner_preview: null
+  icon: web/icon.png # 256x256, the game's app icon
   social_preview: docs/design/social-preview.png # 1280x640; uploaded in the GitHub repo settings
   preview_gif: docs/preview.gif
   # In upload order; itch.io wants at least 3 (3 to 5 shown), 1920x1080.

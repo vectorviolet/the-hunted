@@ -12,7 +12,7 @@ run `uv run python scripts/gen_store.py`, then paste. The reasoning behind the v
 | Short description or tagline | A goofy vampire-versus-peasant chase for one or two players. |
 | Classification | Games |
 | Kind of project | HTML |
-| Release status | Released (0.3.0 is out) |
+| Release status | Released (as of 0.3.0) |
 | Platforms | Windows, macOS, Linux, Web |
 | Genre | Platformer |
 | Tags (max 10) | 2D, AI Assisted, Arcade, Funny, Local Co-Op, Local multiplayer, Open Source, Pixel Art, Singleplayer, Vampire |
@@ -26,6 +26,8 @@ run `uv run python scripts/gen_store.py`, then paste. The reasoning behind the v
 | Community | Comments on, discussion board off. A small game gets its feedback in the comments; the owner decides. |
 | Visibility and access | Public once the page is ready (the owner's step). |
 | Cover image | `docs/store/cover.png` |
+| Banner | none |
+| Icon | `web/icon.png` |
 | GitHub social preview | `docs/design/social-preview.png` (repository Settings, by hand) |
 
 ## Uploads
@@ -41,14 +43,14 @@ platform filters show.
 | `hunted-osx.zip` | `osx` | macOS | default |
 | `hunted-web.zip` | `html5` | none | This file will be played in the browser |
 
-Only on the [GitHub release](https://github.com/vectorviolet/the-hunted/releases/latest) (not uploaded to itch.io): `hunted-windows-setup.exe` (The Windows installer; linked from the install text, not uploaded to itch.io).
+Only on the [GitHub release](https://github.com/vectorviolet/the-hunted/releases/latest) (not uploaded to itch.io): `hunted-windows-setup.exe` (The Windows installer; linked from the install text, not uploaded to itch.io.).
 
 ## Browser embed
 
 - Size: 960 x 540
 - Fullscreen button: on
 - Mobile friendly: off
-- The game's own 16:9 canvas. Fullscreen button on. Mobile friendly off: the game needs a keyboard. The game starts after one click on the frame (the browser needs it to unlock audio); F11 toggles fullscreen too.
+- Why: The game's own 16:9 canvas. Fullscreen button on. Mobile friendly off: the game needs a keyboard. The game starts after one click on the frame (the browser needs it to unlock audio); F11 toggles fullscreen too.
 
 ## AI disclosure
 
@@ -95,6 +97,7 @@ Set in the theme editor of the live page ("Edit theme").
 | Text | Font | 04b_03 |
 | Text | Size | default |
 | Layout | Screenshots | Auto (sidebar) |
+| Images | Banner | none |
 | Images | Background | none |
 
 Author link: [Umutcan Ekinci](https://www.linkedin.com/in/umutcanekinci/).
