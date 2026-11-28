@@ -18,7 +18,7 @@ run `uv run python scripts/gen_store.py`, then paste. The reasoning behind the v
 | Tags (max 10) | 2D, AI Assisted, Arcade, Funny, Local Co-Op, Local multiplayer, Open Source, Pixel Art, Singleplayer, Vampire |
 | Languages | English |
 | Inputs | Keyboard, Mouse |
-| Pricing | $0 or donate (the page shows Name your own price; the amounts are the owner's choice) |
+| Pricing | $0 or donate, suggested donation $2.00 (every VectorViolet game) |
 | Description | paste `docs/store/description.html` in HTML mode |
 | App store links | none |
 | Custom noun | leave blank (default "game") |
