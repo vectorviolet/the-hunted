@@ -1,0 +1,182 @@
+# The itch.io page's settings: the one source for every edit-page field.
+#
+# scripts/gen_store.py renders docs/store/description.html and docs/store/CHECKLIST.md from this
+# file and cross-checks it against what the repo knows (pyproject version, release.yml channels,
+# the listed files). scripts/check_store_drift.py compares the live page with it.
+# itch.io has no API for editing a page, so the owner pastes the generated text by hand.
+# The reasoning behind the values (why these tags, contrast notes) is in docs/store/README.md.
+#
+# The tagline, tags, cover and theme are what the live page has (read on 2026-11-28); the owner
+# picked them from the earlier proposals.
+
+title: The Hunted
+slug: the-hunted
+itch_user: umutcanekinci
+url: https://umutcanekinci.itch.io/the-hunted
+repo: https://github.com/vectorviolet/the-hunted
+
+# The author link goes everywhere the author is named (owner, 2026-11-28).
+author:
+  name: Umutcan Ekinci
+  url: https://www.linkedin.com/in/umutcanekinci/
+
+# Short description. It does not repeat the title.
+tagline: A goofy vampire-versus-peasant chase for one or two players.
+
+classification: Games
+kind: HTML # "Kind of project"; the browser build is the page's main upload
+release_status: Released # the version comes from pyproject.toml (checked against the latest tag)
+# Windows, macOS, Linux and Web are the platforms the release workflow builds (checked).
+platforms: [Windows, macOS, Linux, Web]
+genre: [Platformer]
+# Max 10. itch.io says not to repeat the genre or the platforms; don't tag the game's own name.
+# "AI Assisted" is a tag on the live page next to the AI disclosure.
+tags:
+  - 2D
+  - AI Assisted
+  - Arcade
+  - Funny
+  - Local Co-Op
+  - Local multiplayer
+  - Open Source
+  - Pixel Art
+  - Singleplayer
+  - Vampire
+# The game has one language; the page shows its name.
+languages:
+  en: English
+inputs: [Keyboard, Mouse]
+pricing: "$0 or donate (the page shows Name your own price; the amounts are the owner's choice)"
+
+# Files on the page. `channel` is a butler channel of the release workflow (checked); itch.io
+# names the uploaded file `file`. `executable_for` are the "Executable for" boxes to tick.
+uploads:
+  - file: hunted-windows.zip
+    channel: windows
+    executable_for: [Windows]
+  - file: hunted-linux.zip
+    channel: linux
+    executable_for: [Linux]
+  - file: hunted-osx.zip
+    channel: osx
+    executable_for: [macOS]
+  - file: hunted-web.zip
+    channel: html5
+    kind: "This file will be played in the browser"
+    executable_for: []
+# Files that are only on the GitHub release (checked to appear in release.yml).
+github_release_files:
+  - file: hunted-windows-setup.exe
+    note: The Windows installer; linked from the install text, not uploaded to itch.io.
+
+browser_embed:
+  width: 960
+  height: 540
+  fullscreen_button: true
+  mobile_friendly: false
+  note: "The game's own 16:9 canvas. Fullscreen button on. Mobile friendly off: the game needs a keyboard. The game starts after one click on the frame (the browser needs it to unlock audio); F11 toggles fullscreen too."
+
+ai_disclosure:
+  uses_ai: true
+  # Edit-page labels. The live page shows "Text & Dialog" as "Text".
+  kinds: [Graphics, Text & Dialog, Code]
+  kinds_note: >-
+    Graphics: the characters, backgrounds, platforms, buttons, cursor and countdown (OpenAI
+    Codex image generation, cleaned up by script to one palette). Text & Dialog: the store text
+    and README (drafted with Claude, reviewed by the owner). Code: Claude Code as a coding
+    assistant. Not Sounds: the music and sounds are CC0 packs (Hydrogene, Kenney).
+  statement: >-
+    The art is AI-generated with OpenAI Codex image generation and cleaned up to one palette;
+    Claude Code was a coding assistant. Game design, art direction, playtesting and review by the
+    developer. The music and sounds are CC0 packs.
+
+app_store_links: none
+custom_noun: leave blank (default "game")
+trailer: none yet (the GIF only)
+
+# Pasted into "Download and install instructions".
+install_instructions: |
+  Play it right here in the browser, or download a build.
+
+  Windows: run hunted-windows-setup.exe, or unzip hunted-windows.zip and run hunted.exe. The game isn't code-signed, so the first launch may show "Windows protected your PC": click More info, then Run anyway.
+  macOS: open Hunted.app. The app isn't signed, so macOS blocks the first launch: open System Settings > Privacy & Security, click Open Anyway next to Hunted, then Open.
+  Linux: run ./hunted/hunted from the unzipped folder.
+
+community:
+  comments: true
+  discussion_board: false
+  note: A small game gets its feedback in the comments; the owner decides.
+visibility: Public once the page is ready (the owner's step).
+
+# Repo-relative paths (checked to exist).
+media:
+  cover: docs/store/cover.png # 630x500; the live page uses candidates/a-menu-scene.png
+  social_preview: docs/design/social-preview.png # 1280x640; uploaded in the GitHub repo settings
+  preview_gif: docs/preview.gif
+  # In upload order; itch.io wants at least 3 (3 to 5 shown), 1920x1080.
+  screenshots:
+    - docs/screenshots/06_round_towers.png
+    - docs/screenshots/07_round_arena.png
+    - docs/screenshots/05_round_classic.png
+    - docs/screenshots/02_mode_menu.png
+    - docs/screenshots/04_level_select.png
+    - docs/screenshots/01_main_menu.png
+
+# What the live page's theme has (its button color is #9f1b29, crimson). No banner.
+theme:
+  bg: "#140e14" # ink
+  bg2: "#2c2150" # the palette's dark violet
+  text: "#d9d7dc" # bone
+  link: "#f3be51" # gold
+  font: 04b_03
+  text_size: default
+  screenshots_layout: Auto (sidebar)
+  background_image: none
+
+# The description, in the HTML subset itch.io phones read well: headings, paragraphs, lists,
+# links, strong, code and one image. Inline markup in the strings: **strong**, `code`,
+# [text](url); {{path}} fills in a value from this file (for example {{author.url}}).
+description:
+  - heading: Catch them, or shoot back.
+    blocks:
+      - p: The Hunted is a goofy chase-and-catch couch platformer, not a horror game. Every round one player is the vampire and the other is the peasant, picked at random. The vampire is faster and wins by catching the peasant. The peasant is slower but can fire bullets. Play against the built-in AI or share one keyboard with a friend.
+      - image:
+          src: https://raw.githubusercontent.com/vectorviolet/the-hunted/main/docs/preview.gif
+          alt: A vampire chasing a peasant across the Towers level
+  - heading: How to play
+    blocks:
+      - ul:
+          - "**VS AI:** you play both keysets against a computer opponent that has its own vampire and peasant tactics."
+          - "**PVP:** two players on one keyboard."
+          - "**Roles are random each round,** so the hunter becomes the hunted and back again."
+          - Only the peasant fires, so run, jump and aim; the vampire just has to touch you.
+  - heading: Controls
+    blocks:
+      - ul:
+          - "**Player 1:** arrow keys to move and jump, Right Ctrl to fire."
+          - "**Player 2:** W, A and D to move and jump, Space to fire."
+          - "**VS AI:** both keysets move your character."
+          - "**Menus:** mouse. Esc goes back one page. **Fullscreen:** F11."
+  - heading: Three levels
+    blocks:
+      - ul:
+          - "**Classic:** two wide ledges and a high platform between them."
+          - "**Towers:** stacked stone platforms with a high perch to fight over."
+          - "**Arena:** a cathedral hall with seven platforms to jump between."
+  - heading: Play it
+    blocks:
+      - p: Play in your browser right here (desktop browser with a keyboard; click the game once to start, and use the fullscreen button for a bigger picture), or download a build.
+      - ul:
+          - "**Windows:** run the installer `hunted-windows-setup.exe`, or unzip and run `hunted.exe`. The game isn't code-signed, so the first launch may show \"Windows protected your PC\": click **More info**, then **Run anyway**."
+          - "**macOS:** open `Hunted.app`. The app isn't signed, so macOS blocks the first launch: open **System Settings → Privacy & Security**, click **Open Anyway** next to Hunted, then **Open**."
+          - "**Linux:** run `./hunted/hunted`."
+  - heading: About this game
+    blocks:
+      - p: "This is my first pygame project, kept as a learning artifact and polished up since. The code is open source (MIT) and built with Python and [pygame-ce](https://github.com/pygame-community/pygame-ce). The code, devlog and changelog are on [GitHub]({{repo}}); bug reports and ideas are welcome in its issues."
+      - p: "**AI disclosure:** the art is AI-generated with OpenAI Codex image generation and cleaned up to one shared pixel-art palette. Claude Code was a coding assistant. The music and sounds are CC0 packs, not AI. Game design, art direction, playtesting and review are mine."
+  - heading: Credits
+    blocks:
+      - p: "Music by Hydrogene and interface sounds by [Kenney](https://www.kenney.nl/) (both CC0); fonts Jacquard 12 and Silkscreen (SIL OFL). The full list with licenses is in [CREDITS.md]({{repo}}/blob/main/CREDITS.md) and on the game's CREDITS page."
+  - heading: Author
+    blocks:
+      - p: "Made by [{{author.name}}]({{author.url}})."

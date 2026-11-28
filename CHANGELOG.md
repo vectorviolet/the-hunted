@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Development
+
+- The itch.io page's settings live in `docs/store/store.yaml`; `scripts/gen_store.py` renders the description and a field-by-field checklist from it and checks it against the repo (the tests run `--check`), and a weekly workflow compares the public page with it and keeps one issue open while they differ. The macOS first-launch text now points to System Settings > Privacy & Security > Open Anyway, and the author link is LinkedIn ([devlog](docs/devlog/2026-11-28-store-settings-as-yaml.md)).
+
 ## [0.3.0] – 2026-11-21
 
 ### Added
