@@ -21,7 +21,7 @@ PR. "Owner" is the project owner; "Claude" is the Claude Code session that imple
 | 2026-11-20 | [New pixel-art vampire and peasant](2026-11-20-pixel-art-characters.md) | Art | #8 |
 | 2026-11-20 | [README and store page refresh](2026-11-20-store-media-and-readme.md) | Docs, Art | #22 |
 | 2026-11-21 | [A pixel-art logo for the README](2026-11-21-readme-logo.md) | Docs, Art | owner request, PR #27 |
-| 2026-11-28 | [Store settings as YAML, a generated description and a drift check](2026-11-28-store-settings-as-yaml.md) | Docs, release | #35 |
+| 2026-11-28 | [Store settings as YAML, a generated description and a drift check](2026-11-28-store-settings-as-yaml.md) | Docs, release | #35, PR #36 |
 <!-- index:end -->
 
 ## Adding an entry

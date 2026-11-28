@@ -1,7 +1,7 @@
 # Store settings as YAML, a generated description and a drift check
-<!-- index | refs: #35 | area: Docs, release -->
+<!-- index | refs: #35, PR #36 | area: Docs, release -->
 
-**Date:** 2026-11-28 · **Area:** Docs, release · **Issue:** [#35](https://github.com/vectorviolet/the-hunted/issues/35)
+**Date:** 2026-11-28 · **Area:** Docs, release · **Issue:** [#35](https://github.com/vectorviolet/the-hunted/issues/35) · **PR:** [#36](https://github.com/vectorviolet/the-hunted/pull/36)
 
 ## Context
 
