@@ -29,6 +29,14 @@ architecture overview are in [CONTRIBUTING.md](CONTRIBUTING.md) and
 - The reformat commit is in `.git-blame-ignore-revs`; to hide it in `git blame` run
   `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
 
+## Store page
+
+The itch.io page's settings are `docs/store/store.yaml`; `docs/store/description.html` and
+`CHECKLIST.md` are generated from it by `uv run python scripts/gen_store.py` (never edit them by
+hand; `tests/test_store.py` fails when they're stale or the YAML disagrees with the repo). A change
+players see updates the YAML in the same PR; the owner pastes. `scripts/check_store_drift.py`
+compares the public page (weekly workflow).
+
 ## Assets
 
 Every file under `assets/` must be listed in `assets/SOURCES.yaml` with its source pack (or `own`,
