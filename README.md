@@ -147,7 +147,7 @@ See also the [contributors](https://github.com/vectorviolet/the-hunted/contribut
 
 The **code** in this repository is licensed under the MIT License — see the [LICENSE](LICENSE) file.
 
-The **vampire and peasant sprites** are AI-generated (OpenAI Codex image generation) for this game and are not CC0; the rest of the assets come from third-party packs under their own licenses (CC0, CC BY or OFL), credited in [CREDITS.md](CREDITS.md). [`assets/SOURCES.yaml`](assets/SOURCES.yaml) lists every asset file with its source.
+The **vampire and peasant sprites** are AI-generated (OpenAI Codex image generation) for this game and are MIT-licensed, like the code; the rest of the assets come from third-party packs under their own licenses (CC0, CC BY or OFL), credited in [CREDITS.md](CREDITS.md). [`assets/SOURCES.yaml`](assets/SOURCES.yaml) lists every asset file with its source.
 
 ## Credits
 

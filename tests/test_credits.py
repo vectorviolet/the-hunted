@@ -101,7 +101,10 @@ def test_own_files_are_credited_to_the_developer_and_name_the_ai_tool():
         }
     )
 
-    assert result["ART"] == ["AI-generated with Some Tool", "Made by VectorViolet"]
+    assert result["ART"] == [
+        "AI-generated with Some Tool (MIT)",
+        "Made by VectorViolet (MIT)",
+    ]
 
 
 def test_unknown_files_and_empty_sections_are_left_out():

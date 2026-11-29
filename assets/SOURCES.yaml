@@ -51,239 +51,239 @@ files:
   "images/background/arena.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "Arena level background (960x540). AI-generated with OpenAI Codex (image generation) from the text prompt `bg_arena_b` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "Arena level background (960x540). AI-generated with OpenAI Codex (image generation) from the text prompt `bg_arena_b` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/background/classic.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "Classic level background (960x540). AI-generated with OpenAI Codex (image generation) from the text prompt `bg_classic_b` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "Classic level background (960x540). AI-generated with OpenAI Codex (image generation) from the text prompt `bg_classic_b` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/background/menu.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "main-menu background (960x540). AI-generated with OpenAI Codex (image generation) from the text prompt `bg_menu_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "main-menu background (960x540). AI-generated with OpenAI Codex (image generation) from the text prompt `bg_menu_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/background/towers.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "Towers level background (960x540). AI-generated with OpenAI Codex (image generation) from the text prompt `bg_towers_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "Towers level background (960x540). AI-generated with OpenAI Codex (image generation) from the text prompt `bg_towers_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/countdown/1.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "countdown glyph 1. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_digits` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "countdown glyph 1. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_digits` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/countdown/2.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "countdown glyph 2. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_digits` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "countdown glyph 2. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_digits` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/countdown/3.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "countdown glyph 3. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_digits` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "countdown glyph 3. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_digits` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/countdown/go.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "countdown glyph GO!. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_digits` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "countdown glyph GO!. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_digits` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/cursor/arrow.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "mouse cursor, arrow. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_cursor` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "mouse cursor, arrow. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_cursor` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/cursor/grab.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "mouse cursor, grabbing hand. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_cursor` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "mouse cursor, grabbing hand. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_cursor` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/cursor/hand.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "mouse cursor, pointing hand. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_cursor` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "mouse cursor, pointing hand. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_cursor` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/ground/arena.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "Arena ground strip art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_arena` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "Arena ground strip art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_arena` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/ground/classic.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "Classic ground strip art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_classic` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "Classic ground strip art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_classic` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/ground/towers.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "Towers ground strip art (also the menu's), a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_towers` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "Towers ground strip art (also the menu's), a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_towers` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/icon/icon_64.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the app and window icon, a vampire face. AI-generated with OpenAI Codex (image generation) from a text prompt with the vampire sprite sheet as style reference, then scaled to 64 px by scripts/make_icon.py (which also makes packaging/icon.ico and web/icon.png). Not CC0; the owner picked candidate A and approved shipping it (2026-11-20)"
+    note: "the app and window icon, a vampire face. AI-generated with OpenAI Codex (image generation) from a text prompt with the vampire sprite sheet as style reference, then scaled to 64 px by scripts/make_icon.py (which also makes packaging/icon.ico and web/icon.png). MIT, like the code; the owner picked candidate A and approved shipping it (2026-11-20)"
   "images/peasant/L1.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 1, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 1, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/L2.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 2, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 2, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/L3.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 3, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 3, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/L4.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 4, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 4, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/L5.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 5, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 5, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/L6.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 6, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 6, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/L7.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 7, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 7, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/L8.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 8, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 8, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/L9.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 9, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 9, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/R1.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 1, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 1, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/R2.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 2, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 2, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/R3.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 3, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 3, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/R4.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 4, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 4, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/R5.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 5, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 5, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/R6.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 6, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 6, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/R7.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 7, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 7, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/R8.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 8, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 8, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/peasant/R9.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the peasant's walk frame 9, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the peasant's walk frame 9, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/peasant_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/platform/arena.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "Arena platform art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_arena` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "Arena platform art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_arena` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/platform/classic.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "Classic platform art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_classic` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "Classic platform art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_classic` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/platform/towers.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "Towers platform art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_towers` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "Towers platform art, a cap | tiled middle | cap sheet. AI-generated with OpenAI Codex (image generation) from the text prompt `slab_towers` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/ui/button_hover.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "menu button, hover state. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_buttons_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "menu button, hover state. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_buttons_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/ui/button_normal.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "menu button, normal state. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_buttons_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "menu button, normal state. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_buttons_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/ui/button_pressed.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "menu button, pressed state. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_buttons_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "menu button, pressed state. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_buttons_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/ui/card.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "level-select card frame, 9-slice with a 20 px border. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_panel_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "level-select card frame, 9-slice with a 20 px border. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_panel_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/ui/panel.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "popup panel frame, 9-slice with a 20 px border. Reserved for the popups of #18 (Thanks for playing, credits); the game does not load it yet. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_panel_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). Not CC0; the owner approved AI-generated art for Hunted (2026-11-20)"
+    note: "popup panel frame, 9-slice with a 20 px border. Reserved for the popups of #18 (Thanks for playing, credits); the game does not load it yet. AI-generated with OpenAI Codex (image generation) from the text prompt `ui_panel_a` in scripts/art_gen/prompts.py and cleaned up by scripts/art_gen/process.py (shared palette, hard edges, 2x pixel scale). MIT, like the code; the owner approved AI-generated art for Hunted (2026-11-20)"
   "images/vampire/L1E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 1, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 1, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/L2E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 2, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 2, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/L3E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 3, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 3, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/L4E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 4, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 4, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/L5E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 5, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 5, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/L6E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 6, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 6, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/L7E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 7, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 7, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/L8E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 8, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 8, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/L9E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 9, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 9, facing left. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py; this left-facing frame is the right-facing frame mirrored. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/R1E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 1, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 1, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/R2E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 2, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 2, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/R3E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 3, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 3, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/R4E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 4, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 4, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/R5E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 5, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 5, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/R6E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 6, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 6, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/R7E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 7, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 7, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/R8E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 8, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 8, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "images/vampire/R9E.png":
     source: own
     generated_with: "OpenAI Codex (image generation)"
-    note: "the vampire's walk frame 9, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. Not CC0; the owner approved shipping it (2026-11-20)"
+    note: "the vampire's walk frame 9, facing right. AI-generated with OpenAI Codex (image generation) from a text prompt as one sprite sheet (scripts/sheets/vampire_sheet.png), then sliced, scaled, reduced to a 20-color palette with hard alpha, given a 1 px light outline and aligned by scripts/slice_character_sheets.py. MIT, like the code; the owner approved shipping it (2026-11-20)"
   "sounds/chase_theme.ogg":
     source: hydrogene-8-bit-epic-space-shooter-music
     original: "8bit-spaceshooter.mp3"
