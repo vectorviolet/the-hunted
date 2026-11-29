@@ -1,7 +1,7 @@
 import random
 
 import pygame
-from pygamine import Application
+from pygamine import Application, VersionLabelStyle, web
 from pygamine import Mouse
 from pygamine import SplashScreen, standard_splash_media
 import settings
@@ -21,7 +21,6 @@ from menu import (
     Menu,
 )
 from renderer import GameRenderer
-from util import web
 from world import GameWorld
 
 
@@ -49,6 +48,15 @@ class Game(Application):
             fixed_aspect=True,
         )
         _mouse.set_cursor_visible(False)
+
+        # Menus only, always on (the game has no settings page): see draw().
+        self.version_label.style = VersionLabelStyle(
+            font_file=settings.UI_FONT,
+            font_size=settings.VERSION_LABEL_FONT_SIZE,
+            color=settings.VERSION_LABEL_COLOR,
+            opacity=settings.VERSION_LABEL_OPACITY,
+        )
+        self.version_label.enabled = True
 
         # fixed_aspect=True locks self.window to (VIRTUAL_W, VIRTUAL_H) --
         # Hunted's entire layout (platforms, HUD, buttons) is hand-authored
@@ -148,14 +156,6 @@ class Game(Application):
         # Only now: the splash plays the publisher clip's own audio first.
         self._audio.play_menu()
 
-    def cycle_window_mode(self, step: int = 1) -> None:
-        # F11. The browser has no window modes; it toggles the page's fullscreen. Kept here
-        # for now; the engine-level version is vectorviolet/pygamine#58.
-        if web.is_web():
-            web.toggle_fullscreen()
-        else:
-            super().cycle_window_mode(step)
-
     def _handle_core_event(self, event: pygame.event.Event) -> None:
         # Closing the window always quits, from any page or state; only Esc goes back.
         if event.type == pygame.QUIT:
@@ -202,8 +202,11 @@ class Game(Application):
         if self._state == self.STATE_MENU:
             p2 = self._p2 if self._world.two_players else None
             self._menu.draw(self.window, self._countdown, self._p1, p2)
+            if self._countdown == IDLE:  # not over the countdown that starts a round
+                self._draw_version_label()
         elif self._state == self.STATE_LEVEL_SELECT:
             self._renderer.draw_level_select(pos, pygame.mouse.get_pressed()[0])
+            self._draw_version_label()
         elif self._state == self.STATE_GAME:
             assert self._vampire is not None
             self._renderer.draw_game(
@@ -213,6 +216,17 @@ class Game(Application):
                 self._current_level,
                 self._score_surfs,
             )
+
+    def _draw_version_label(self) -> None:
+        """The version in the bottom-right corner of a menu page, on a dark plate: the
+        backdrop under it (stone ground, bright brick edges) is too uneven for any one text
+        color to reach WCAG 4.5:1. Called by the menu screens only, never during a round."""
+        label = self.version_label
+        if not label.enabled:
+            return
+        plate = label.rect(self.window).inflate(*settings.VERSION_PLATE_PADDING)
+        pygame.draw.rect(self.window, settings.INK, plate, border_radius=3)
+        label.draw(self.window)
 
     # -------------------------------------------------------------------- menu
 
