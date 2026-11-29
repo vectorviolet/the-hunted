@@ -22,6 +22,7 @@ PR. "Owner" is the project owner; "Claude" is the Claude Code session that imple
 | 2026-11-20 | [README and store page refresh](2026-11-20-store-media-and-readme.md) | Docs, Art | #22 |
 | 2026-11-21 | [A pixel-art logo for the README](2026-11-21-readme-logo.md) | Docs, Art | owner request, PR #27 |
 | 2026-11-28 | [Store settings as YAML, a generated description and a drift check](2026-11-28-store-settings-as-yaml.md) | Docs, release | #35, PR #36 |
+| 2026-11-29 | [The version in the menus](2026-11-29-version-label.md) | UI | #38 |
 <!-- index:end -->
 
 ## Adding an entry

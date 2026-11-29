@@ -4,7 +4,7 @@
     uv run python scripts/build_web.py --stage-only # offline after uv sync; skips pygbag
 
 The staged folder (build/web-stage/hunted/) holds only what the web build needs:
-`web/main.py` as `main.py`, the app's `src/` modules, pygamine's package (without its
+`web/main.py` as `main.py`, `pyproject.toml` (the version), the app's `src/` modules, pygamine's package (without its
 splash clip, which the web build never shows), `assets/`, and CREDITS.md, LICENSE and
 `licenses/` (attribution, as in the desktop bundles). No tests, no .git. The
 game has no saves, so no user data goes in.
@@ -47,8 +47,10 @@ ICON = ROOT / ICON_REL
 BUILD_TIMEOUT_SECONDS = 300
 # Copied whole into the stage.
 COPIED_DIRS = ("assets", "licenses")
-# Attribution and the game's own license, as in the desktop bundles.
-COPIED_FILES = ("CREDITS.md", "LICENSE")
+# Attribution and the game's own license, as in the desktop bundles, and pyproject.toml,
+# the one source of the version the menus' label shows (pygamine's game_version() reads it
+# from the working directory, next to main.py).
+COPIED_FILES = ("CREDITS.md", "LICENSE", "pyproject.toml")
 EXCLUDED_PYGAMINE = (
     "branding/vectorviolet/splash",  # video frames of the splash screen
     "branding/vectorviolet/splash.ogg",

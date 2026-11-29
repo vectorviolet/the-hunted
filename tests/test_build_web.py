@@ -42,7 +42,7 @@ def test_stage_has_the_entry_point_as_main_py(staged):
 
 def test_stage_has_the_game_engine_and_assets(staged):
     assert (staged / "src" / "game.py").is_file()
-    assert (staged / "src" / "util" / "web.py").is_file()
+    assert (staged / "src" / "util" / "paths.py").is_file()
     assert (staged / "src" / "pygamine" / "pygamine" / "__init__.py").is_file()
     assert (staged / "assets" / "sounds" / "menu_theme.ogg").is_file()
     assert (staged / "assets" / "SOURCES.yaml").is_file()
@@ -58,6 +58,7 @@ def test_stage_leaves_out_everything_the_browser_never_uses(staged):
         "licenses",
         "CREDITS.md",
         "LICENSE",
+        "pyproject.toml",
     }  # no tests, .git, docs
     assert not any(f.startswith("src/pygamine/") and "/tests/" in f for f in files)
     assert not any("__pycache__" in f or f.endswith(".pyc") for f in files)
@@ -66,6 +67,14 @@ def test_stage_leaves_out_everything_the_browser_never_uses(staged):
     assert {f.split("/")[2] for f in files if f.startswith("src/pygamine/")} == {
         "pygamine"
     }
+
+
+def test_stage_ships_pyproject_for_the_version_label(staged):
+    # pygamine's game_version() reads it from the working directory, next to main.py.
+    root = SCRIPT.parent.parent
+    assert (staged / "pyproject.toml").read_bytes() == (
+        root / "pyproject.toml"
+    ).read_bytes()
 
 
 def test_stage_ships_attribution_and_license_texts(staged):
@@ -99,6 +108,7 @@ def _fake_root(build_web, tmp_path, skip=None):
             (root / rel).write_text("")
     (root / "CREDITS.md").write_text("")
     (root / "LICENSE").write_text("")
+    (root / "pyproject.toml").write_text("")
     (root / "licenses").mkdir()
     return root
 

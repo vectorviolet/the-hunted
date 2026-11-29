@@ -143,8 +143,9 @@ def test_the_web_game_boots_and_shows_the_credits_without_a_yaml_library():
         "            raise ModuleNotFoundError(name)\n"
         "sys.meta_path.insert(0, Block())\n"
         "sys.path[:0] = ['src', 'src/pygamine']\n"
-        "from util import web\n"
+        "from pygamine import web\n"
         "web.is_web = lambda: True\n"  # the browser build: no splash screen
+        "web.watch_fullscreen = lambda: None\n"  # needs the browser's window
         "import game\n"
         "g = game.Game()\n"
         "g._menu.go_to('credits')\n"

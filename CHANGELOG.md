@@ -7,6 +7,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- The menus show the game's version in the bottom-right corner (`v0.3.0` in a release, `v0.3.0-dev` from source): on the main menu, mode menu, credits, "Thanks for playing" popup and level select, never during the countdown or a round. It is Silkscreen in the palette's bone color on a dark plate, readable on every menu backdrop; the builds bundle `pyproject.toml` as the version's source ([devlog](docs/devlog/2026-11-29-version-label.md)).
+
+### Changed
+
+- Updated pygamine: the F11 fullscreen toggle in the browser and the browser helpers now come from the engine (Hunted's own `src/util/web.py` and `cycle_window_mode` are gone). F11 shows a small "Fullscreen" / "Windowed" label at the bottom center, on desktop too, in a dark pill in the game's pixel font and palette (the engine anti-aliases the pill's text). The engine's private-window notice is off: the game has no saves.
+
 ### Development
 
 - The itch.io page's settings live in `docs/store/store.yaml`; `scripts/gen_store.py` renders the description and a field-by-field checklist from it and checks it against the repo (the tests run `--check`), and a weekly workflow compares the public page with it and keeps one issue open while they differ. The macOS first-launch text now points to System Settings > Privacy & Security > Open Anyway, and the author link is LinkedIn ([devlog](docs/devlog/2026-11-28-store-settings-as-yaml.md)).

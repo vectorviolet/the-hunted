@@ -1,7 +1,8 @@
 import random
 
 import pygame
-from pygamine import Application
+from pygamine import Application, game_version, web
+from pygamine.app.notice import PillStyle
 from pygamine import Mouse
 from pygamine import SplashScreen, standard_splash_media
 import settings
@@ -21,7 +22,6 @@ from menu import (
     Menu,
 )
 from renderer import GameRenderer
-from util import web
 from world import GameWorld
 
 
@@ -47,8 +47,27 @@ class Game(Application):
             fps=settings.FPS,
             mouse=_mouse,
             fixed_aspect=True,
+            # The game has no saves, so "private windows don't keep your progress" is false.
+            private_window_notice=False,
         )
         _mouse.set_cursor_visible(False)
+
+        # The engine's notice pill (the F11 label) in the game's font and palette. The engine
+        # renders its text anti-aliased; the pill's font has no switch for that.
+        self.notice_slot.style = PillStyle(
+            font=pygame.font.Font(settings.UI_FONT, settings.VERSION_LABEL_FONT_SIZE),
+            text_color=settings.BONE,
+            background=(*settings.INK, 230),
+            padding=(16, 8),
+            corner_radius=6,
+        )
+        # The version in the menus' corner, drawn here (not by the engine's version_label,
+        # which anti-aliases) so it follows the pixel-font rule. game_version() raises when
+        # pyproject.toml is missing from the build, so a broken bundle fails at start-up.
+        self._version_text = game_version()
+        self._version_image = pygame.font.Font(
+            settings.UI_FONT, settings.VERSION_LABEL_FONT_SIZE
+        ).render(self._version_text, False, settings.VERSION_LABEL_COLOR)
 
         # fixed_aspect=True locks self.window to (VIRTUAL_W, VIRTUAL_H) --
         # Hunted's entire layout (platforms, HUD, buttons) is hand-authored
@@ -148,14 +167,6 @@ class Game(Application):
         # Only now: the splash plays the publisher clip's own audio first.
         self._audio.play_menu()
 
-    def cycle_window_mode(self, step: int = 1) -> None:
-        # F11. The browser has no window modes; it toggles the page's fullscreen. Kept here
-        # for now; the engine-level version is vectorviolet/pygamine#58.
-        if web.is_web():
-            web.toggle_fullscreen()
-        else:
-            super().cycle_window_mode(step)
-
     def _handle_core_event(self, event: pygame.event.Event) -> None:
         # Closing the window always quits, from any page or state; only Esc goes back.
         if event.type == pygame.QUIT:
@@ -202,8 +213,11 @@ class Game(Application):
         if self._state == self.STATE_MENU:
             p2 = self._p2 if self._world.two_players else None
             self._menu.draw(self.window, self._countdown, self._p1, p2)
+            if self._countdown == IDLE:  # not over the countdown that starts a round
+                self._draw_version_label()
         elif self._state == self.STATE_LEVEL_SELECT:
             self._renderer.draw_level_select(pos, pygame.mouse.get_pressed()[0])
+            self._draw_version_label()
         elif self._state == self.STATE_GAME:
             assert self._vampire is not None
             self._renderer.draw_game(
@@ -213,6 +227,22 @@ class Game(Application):
                 self._current_level,
                 self._score_surfs,
             )
+
+    def version_label_rect(self) -> pygame.Rect:
+        """Where the version text goes: the canvas's bottom-right corner."""
+        margin = settings.VERSION_LABEL_MARGIN
+        return self._version_image.get_rect(
+            bottomright=(settings.VIRTUAL_W - margin, settings.VIRTUAL_H - margin)
+        )
+
+    def _draw_version_label(self) -> None:
+        """The version in the bottom-right corner of a menu page, on a dark plate: the
+        backdrop under it (stone ground, bright brick edges) is too uneven for any one text
+        color to reach WCAG 4.5:1. Called by the menu screens only, never during a round."""
+        rect = self.version_label_rect()
+        plate = rect.inflate(*settings.VERSION_PLATE_PADDING)
+        pygame.draw.rect(self.window, settings.INK, plate, border_radius=3)
+        self.window.blit(self._version_image, rect)
 
     # -------------------------------------------------------------------- menu
 

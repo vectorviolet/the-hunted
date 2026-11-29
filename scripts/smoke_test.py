@@ -23,6 +23,11 @@ def boot_game() -> None:
 
     game.update()
     game.draw()
+    # The menu draws the version label; its text comes from pyproject.toml. From source
+    # this can't tell whether a build bundles that file: hunted.spec and the web stage are
+    # checked by tests/test_build_web.py and a local PyInstaller build.
+    assert game._version_text.startswith("v"), game._version_text
+    print(f"  version label: {game._version_text}")
 
     game._state = Game.STATE_LEVEL_SELECT
     game.update()

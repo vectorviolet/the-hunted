@@ -35,6 +35,8 @@ datas = [
     # inside the .app); the copies below also sit next to the executable.
     (str(ROOT / "CREDITS.md"), "."),
     (str(ROOT / "LICENSE"), "."),
+    # The one source of the version the menus' label shows (pygamine's game_version()).
+    (str(ROOT / "pyproject.toml"), "."),
 ]
 
 a = Analysis(
