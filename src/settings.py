@@ -127,11 +127,11 @@ MENU_STYLE = "towers"
 # Keep for backwards-compat during transition
 PLATFORM_DEFS = LEVELS[0]["platforms"]
 
-# The version label in the menus' bottom-right corner (`pygamine.VersionLabelStyle`), white
+# The version label in the menus' bottom-right corner (drawn by `Game`), BONE
 # on an INK plate (Game._draw_version_label).
 VERSION_LABEL_FONT_SIZE = 16  # Silkscreen's pixel grid: a multiple of 8
-VERSION_LABEL_COLOR = (255, 255, 255)
-VERSION_LABEL_OPACITY = 255
+VERSION_LABEL_COLOR = BONE
+VERSION_LABEL_MARGIN = 8  # px from the canvas's right and bottom edges
 VERSION_PLATE_PADDING = (
     8,
     4,

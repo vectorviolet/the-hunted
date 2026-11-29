@@ -547,6 +547,33 @@ def test_desktop_build_shows_the_splash():
     assert Game().splash is not None
 
 
+def test_f11_reaches_the_engines_window_mode_handling(game, monkeypatch):
+    # Game's own _handle_core_event must pass F11 on to the engine (no override of its own).
+    modes = []
+    monkeypatch.setattr(
+        "pygamine.Application.cycle_window_mode",
+        lambda self, step=1: modes.append(step),
+    )
+    game._handle_core_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_F11))
+    assert modes == [1]
+
+
+def test_the_browser_build_shows_no_private_window_notice(monkeypatch):
+    # The game has no saves, so the engine's "private windows don't keep progress" is false.
+    monkeypatch.setattr("pygamine.web.is_web", lambda: True)
+    monkeypatch.setattr("pygamine.web.watch_fullscreen", lambda: None)
+    browser_game = Game()
+    browser_game._frame()
+    assert browser_game.notice_slot.text == ""
+
+
+def test_the_notice_pill_uses_the_games_font_and_palette(game):
+    style = game.notice_slot.style
+    assert style.text_color == settings.BONE
+    assert style.background[:3] == settings.INK
+    assert style.font is not None
+
+
 def test_window_icon_file_exists_and_is_small_square():
     icon = pygame.image.load(settings.WINDOW_ICON)
     assert icon.get_width() == icon.get_height() == 64

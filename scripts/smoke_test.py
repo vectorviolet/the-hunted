@@ -23,11 +23,11 @@ def boot_game() -> None:
 
     game.update()
     game.draw()
-    # A menu with the version label on: a build that forgot to bundle pyproject.toml
-    # fails here (game_version() raises).
-    assert game.version_label.enabled
-    assert game.version_label.text.startswith("v"), game.version_label.text
-    print(f"  version label: {game.version_label.text}")
+    # The menu draws the version label; its text comes from pyproject.toml. From source
+    # this can't tell whether a build bundles that file: hunted.spec and the web stage are
+    # checked by tests/test_build_web.py and a local PyInstaller build.
+    assert game._version_text.startswith("v"), game._version_text
+    print(f"  version label: {game._version_text}")
 
     game._state = Game.STATE_LEVEL_SELECT
     game.update()

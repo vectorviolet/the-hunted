@@ -1,7 +1,8 @@
 import random
 
 import pygame
-from pygamine import Application, VersionLabelStyle, web
+from pygamine import Application, game_version, web
+from pygamine.app.notice import PillStyle
 from pygamine import Mouse
 from pygamine import SplashScreen, standard_splash_media
 import settings
@@ -46,17 +47,27 @@ class Game(Application):
             fps=settings.FPS,
             mouse=_mouse,
             fixed_aspect=True,
+            # The game has no saves, so "private windows don't keep your progress" is false.
+            private_window_notice=False,
         )
         _mouse.set_cursor_visible(False)
 
-        # Menus only, always on (the game has no settings page): see draw().
-        self.version_label.style = VersionLabelStyle(
-            font_file=settings.UI_FONT,
-            font_size=settings.VERSION_LABEL_FONT_SIZE,
-            color=settings.VERSION_LABEL_COLOR,
-            opacity=settings.VERSION_LABEL_OPACITY,
+        # The engine's notice pill (the F11 label) in the game's font and palette. The engine
+        # renders its text anti-aliased; the pill's font has no switch for that.
+        self.notice_slot.style = PillStyle(
+            font=pygame.font.Font(settings.UI_FONT, settings.VERSION_LABEL_FONT_SIZE),
+            text_color=settings.BONE,
+            background=(*settings.INK, 230),
+            padding=(16, 8),
+            corner_radius=6,
         )
-        self.version_label.enabled = True
+        # The version in the menus' corner, drawn here (not by the engine's version_label,
+        # which anti-aliases) so it follows the pixel-font rule. game_version() raises when
+        # pyproject.toml is missing from the build, so a broken bundle fails at start-up.
+        self._version_text = game_version()
+        self._version_image = pygame.font.Font(
+            settings.UI_FONT, settings.VERSION_LABEL_FONT_SIZE
+        ).render(self._version_text, False, settings.VERSION_LABEL_COLOR)
 
         # fixed_aspect=True locks self.window to (VIRTUAL_W, VIRTUAL_H) --
         # Hunted's entire layout (platforms, HUD, buttons) is hand-authored
@@ -217,16 +228,21 @@ class Game(Application):
                 self._score_surfs,
             )
 
+    def version_label_rect(self) -> pygame.Rect:
+        """Where the version text goes: the canvas's bottom-right corner."""
+        margin = settings.VERSION_LABEL_MARGIN
+        return self._version_image.get_rect(
+            bottomright=(settings.VIRTUAL_W - margin, settings.VIRTUAL_H - margin)
+        )
+
     def _draw_version_label(self) -> None:
         """The version in the bottom-right corner of a menu page, on a dark plate: the
         backdrop under it (stone ground, bright brick edges) is too uneven for any one text
         color to reach WCAG 4.5:1. Called by the menu screens only, never during a round."""
-        label = self.version_label
-        if not label.enabled:
-            return
-        plate = label.rect(self.window).inflate(*settings.VERSION_PLATE_PADDING)
+        rect = self.version_label_rect()
+        plate = rect.inflate(*settings.VERSION_PLATE_PADDING)
         pygame.draw.rect(self.window, settings.INK, plate, border_radius=3)
-        label.draw(self.window)
+        self.window.blit(self._version_image, rect)
 
     # -------------------------------------------------------------------- menu
 

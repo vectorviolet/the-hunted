@@ -31,19 +31,29 @@ the first question was whether any one text color is readable there. Before, the
    WCAG AA 4.5:1 for normal text. No other single color fixes it either: most of the area behind
    the label is dark and a few pixels are light.
 3. **White on a dark plate** (bottom right). A rounded INK `(20, 14, 20)` plate, 8 by 4 px larger
-   than the text, behind white Silkscreen 16 at full opacity: about 19:1 on every menu screen.
+   than the text, behind Silkscreen 16 in the palette's BONE `(217, 215, 220)`: about 13:1 on every menu screen.
 
 ## Decision
 
-Option 3, decided by the owner. The plate is drawn by the game (`Game._draw_version_label`), not
-the engine, because the engine label has no backdrop. The font is the game's own Silkscreen at 16
-(a multiple of its 8 px grid; the label is drawn on the 960x540 canvas, so the existing
-nearest-neighbor scaling keeps it sharp). Silkscreen has capitals only, so `v0.3.0-dev` reads
-`V0.3.0-DEV`. The engine renders the text anti-aliased, which adds a few blended edge pixels.
+Option 3, decided by the owner (the plate stays). The game draws the label itself
+(`Game._draw_version_label`), not the engine's `version_label`: the engine has no backdrop and
+renders its text anti-aliased, which breaks the pixel-font rule. The game renders Silkscreen 16 (a
+multiple of its 8 px grid) without anti-aliasing, as `game_version()` returns it, on the 960x540
+canvas, so the existing nearest-neighbor scaling keeps it sharp. Silkscreen has capitals only, so
+`v0.3.0-dev` reads `V0.3.0-DEV`.
+
+The engine's bottom-center pill (the F11 label) is restyled through `notice_slot.style` to the
+game's font and palette. Its text is still anti-aliased: the engine hard-codes that, so the pill
+looks slightly softer than the rest of the UI until the engine offers an option. The engine's
+private-window notice is turned off, because the game has no saves to lose.
 
 `tests/test_version_label.py` renders the real menus and checks every pixel under the label against
 WCAG 4.5:1, that the label never overlaps a button or card, and that it is not drawn during the
 countdown or a round.
+
+Before and after, the main menu:
+
+![The main menu without the label](img/38-menu-before.png)
 
 ![The main menu with the label](img/38-menu-after.png)
 
@@ -54,10 +64,12 @@ countdown or a round.
   bottom edge anyway.
 - **A generated version file:** see ADR 0007; the builds bundle `pyproject.toml` instead
   (`hunted.spec`, `scripts/build_web.py`).
+- **The engine's `version_label` drawing:** anti-aliased text, against the pixel-font rule.
 
 ## Result
 
-Menus show a readable version in the bottom-right corner. The smoke test draws a menu with the label
-on and checks the text starts with "v", so a build that forgot `pyproject.toml` fails loudly. A local
-PyInstaller build has `pyproject.toml` in `_internal/`; the web stage has it next to `main.py`
-(`tests/test_build_web.py`).
+Menus show a readable version in the bottom-right corner. `game_version()` raises at start-up when
+`pyproject.toml` is missing, so a build that forgot it fails loudly on launch. From source the file
+is always there, so the smoke test (which checks the text starts with "v") can't catch a missing
+bundle; that is checked by `tests/test_build_web.py` for the web stage and by a local PyInstaller
+build, which has `pyproject.toml` in `_internal/`.

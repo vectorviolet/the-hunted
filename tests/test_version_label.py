@@ -3,6 +3,7 @@ readable on the real menu backdrops and that it never covers a button."""
 
 import pygame
 import pytest
+from pygamine import game_version
 
 import settings
 from game import Game
@@ -19,11 +20,24 @@ def game():
 
 @pytest.fixture
 def draws(game, monkeypatch):
-    """Counts the label's draw() calls instead of drawing the text, so a test can read
-    what is under it."""
+    """Counts the label's draws, to tell the menu screens from the round."""
     calls = []
-    monkeypatch.setattr(game.version_label, "draw", lambda surface: calls.append(1))
+    real = game._draw_version_label
+
+    def counting():
+        calls.append(1)
+        real()
+
+    monkeypatch.setattr(game, "_draw_version_label", counting)
     return calls
+
+
+@pytest.fixture
+def plate_only(game, monkeypatch):
+    """The label without its glyphs (a transparent image), so a test reads what is
+    really drawn behind the text: the plate over the backdrop."""
+    blank = pygame.Surface(game._version_image.get_size(), pygame.SRCALPHA)
+    monkeypatch.setattr(game, "_version_image", blank)
 
 
 def _show(game, state, page=PAGE_MAIN, two_players=False, countdown=IDLE):
@@ -52,8 +66,7 @@ def contrast(a, b) -> float:
 
 
 def _text_color() -> tuple[int, int, int]:
-    """The label's color as it lands on screen (the style is fully opaque)."""
-    assert settings.VERSION_LABEL_OPACITY == 255
+    """The label's color as it lands on screen (it is drawn opaque)."""
     return settings.VERSION_LABEL_COLOR
 
 
@@ -66,10 +79,10 @@ def _every_menu_screen():
 
 @pytest.mark.parametrize("state, page, two_players", list(_every_menu_screen()))
 def test_the_text_is_readable_on_every_menu_screen(
-    game, draws, state, page, two_players
+    game, draws, plate_only, state, page, two_players
 ):
     _show(game, state, page, two_players)
-    rect = game.version_label.rect(game.window)
+    rect = game.version_label_rect()
     assert draws == [1]
 
     worst = min(
@@ -81,19 +94,20 @@ def test_the_text_is_readable_on_every_menu_screen(
     assert worst >= MIN_CONTRAST
 
 
-def test_the_label_shows_the_version_and_stays_on_the_canvas(game):
+def test_the_label_shows_the_version_in_the_corner_in_pixel_font(game):
     _show(game, Game.STATE_MENU)
-    rect = game.version_label.rect(game.window)
+    rect = game.version_label_rect()
 
-    assert game.version_label.text.startswith("v")
+    assert game._version_text == game_version()
+    assert game._version_text.startswith("v")
     assert game.window.get_rect().contains(rect)
-    # Real glyphs landed in the corner, in the label's own color.
     pixels = {
         tuple(game.window.get_at((x, y)))[:3]
         for x in range(rect.left, rect.right)
         for y in range(rect.top, rect.bottom)
     }
-    assert _text_color() in pixels
+    # No anti-aliasing: only the text color and the plate, nothing in between.
+    assert pixels == {_text_color(), settings.INK}
 
 
 @pytest.mark.parametrize("countdown", [0, 30])
@@ -111,23 +125,8 @@ def test_it_is_not_drawn_during_a_round(game, draws):
     assert draws == []
 
 
-def test_it_is_not_drawn_when_switched_off(game):
-    _show(game, Game.STATE_MENU)
-    corner = game.version_label.rect(game.window)
-    with_label = game.window.subsurface(corner).copy()
-    game.version_label.enabled = False
-    try:
-        game.draw()
-        without = game.window.subsurface(corner).copy()
-    finally:
-        game.version_label.enabled = True
-    assert pygame.image.tobytes(with_label, "RGB") != pygame.image.tobytes(
-        without, "RGB"
-    )
-
-
 def _plate(game) -> pygame.Rect:
-    return game.version_label.rect(game.window).inflate(*settings.VERSION_PLATE_PADDING)
+    return game.version_label_rect().inflate(*settings.VERSION_PLATE_PADDING)
 
 
 def test_it_covers_no_button_on_any_menu_page(game):
