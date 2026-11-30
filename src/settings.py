@@ -15,6 +15,18 @@ TITLE_FONT = "assets/fonts/Jacquard12-Regular.ttf"
 UI_FONT = "assets/fonts/Silkscreen-Regular.ttf"
 ITCH_URL = "https://umutcanekinci.itch.io/the-hunted"  # the "Thanks for playing" popup links here
 WINDOW_ICON = "assets/images/icon/icon_64.png"
+
+# The mouse cursor's states, registered with pygamine's hardware cursor (`Mouse.set_cursors`):
+# state -> (image, hotspot). The hotspot is the pixel of the image that sits on the mouse
+# position: the arrow's tip, the pointing finger's tip, or the middle of the closed hand.
+CURSOR_ARROW = "arrow"
+CURSOR_HAND = "hand"  # over something clickable
+CURSOR_GRAB = "grab"  # pressing it
+CURSORS: dict[str, tuple[str, tuple[int, int]]] = {
+    CURSOR_ARROW: ("assets/images/cursor/arrow.png", (0, 0)),
+    CURSOR_HAND: ("assets/images/cursor/hand.png", (8, 0)),
+    CURSOR_GRAB: ("assets/images/cursor/grab.png", (12, 14)),
+}
 GROUND_HEIGHT = 50  # the ground strip, drawn at the bottom of the canvas
 GROUND_Y = VIRTUAL_H - GROUND_HEIGHT  # visual ground-tile top (490)
 FLOOR_Y = float(

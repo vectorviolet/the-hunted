@@ -8,7 +8,6 @@ import settings
 from audio import AudioManager
 from combat import CombatSystem
 from countdown import END_FRAME
-from cursor import CLICK, NORMAL, Cursor
 from entities import Player, level_platforms
 from input_handler import AIInputHandler, KeyboardInputHandler
 from menu import (
@@ -34,9 +33,7 @@ class Game(Application):
 
     def __init__(self) -> None:
         pygame.mixer.pre_init(44100, -16, 2, 1024 * 3)
-        self._cursor = Cursor()
         _mouse = Mouse()
-        _mouse.cursor = self._cursor
 
         super().__init__(
             size=(settings.VIRTUAL_W, settings.VIRTUAL_H),
@@ -49,6 +46,9 @@ class Game(Application):
             # The game has no saves, so "private windows don't keep your progress" is false.
             private_window_notice=False,
         )
+        # The OS draws the cursor (it never lags a frame behind the mouse); pygamine scales it
+        # with the window. Hidden until the splash is over: the splash has no cursor.
+        _mouse.set_cursors(settings.CURSORS)
         _mouse.set_cursor_visible(False)
 
         # The engine's notice pill (the F11 label) in the game's font and palette, with
@@ -96,7 +96,7 @@ class Game(Application):
         )
         self._world.platforms = level_platforms(0)
 
-        self._menu = Menu(settings.VIRTUAL_W, settings.VIRTUAL_H, self._cursor)
+        self._menu = Menu(settings.VIRTUAL_W, settings.VIRTUAL_H, self.mouse)
         self._audio = AudioManager()
         self._renderer = GameRenderer(self.window, self._world)
         self._combat = CombatSystem(self._world)
@@ -172,6 +172,8 @@ class Game(Application):
 
     def show_splash(self) -> None:
         super().show_splash()
+        self.mouse.set_cursor_state(settings.CURSOR_ARROW)
+        self.mouse.set_cursor_visible(True)
         # Only now: the splash plays the publisher clip's own audio first.
         self._audio.play_menu()
 
@@ -345,7 +347,9 @@ class Game(Application):
             self._renderer.level_card_rect(i).collidepoint(pos)
             for i in range(len(settings.LEVELS))
         )
-        self._cursor.set_state(CLICK if any_hover else NORMAL)
+        self.mouse.set_cursor_state(
+            settings.CURSOR_HAND if any_hover else settings.CURSOR_ARROW
+        )
 
     def _handle_level_select_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.MOUSEBUTTONUP and event.button == LEFT_BUTTON:
@@ -377,7 +381,7 @@ class Game(Application):
         self._vampire = vampire
         self._peasant = self._p2 if vampire is self._p1 else self._p1
 
-        self._cursor.set_state(NORMAL)
+        self.mouse.set_cursor_state(settings.CURSOR_ARROW)
         self._state = self.STATE_GAME
 
     def _update_game(self) -> None:

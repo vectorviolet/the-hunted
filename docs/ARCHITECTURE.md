@@ -23,8 +23,7 @@ src/background.py      load_background: the full-screen picture of a level or th
 src/pixelart.py        three_slice and nine_slice: platform strips and UI frames at any size
 src/buttons.py         Menu button images (iron art + the label in the UI font)
 src/audio.py           Menu and game music
-src/cursor.py          Custom multi-state mouse cursor
-src/settings.py        Canvas size (960x540), physics, combat, colors and the three level layouts, as plain constants
+src/settings.py        Canvas size (960x540), physics, combat, colors, the cursor states and the three level layouts, as plain constants
 src/util/              Frozen-build resource paths, the browser check (web.py)
 src/pygamine/          Engine submodule (Application, Mouse and GameObject are used)
 assets/                Images, sounds, fonts (every file listed in assets/SOURCES.yaml)
@@ -39,7 +38,7 @@ docs/                  Devlog, decision records, screenshots, store art
 The game is built on [pygamine](https://github.com/vectorviolet/pygamine), the author's own engine
 layer on top of pygame-ce, pinned as a git submodule in `src/pygamine/`. The same submodule is used
 by the other VectorViolet games, so a change there affects all of them. The Hunted only uses a
-small slice of it: `Application`, `Mouse` and `GameObject` (for `Cursor`).
+small slice of it: `Application`, `Mouse` (its hardware cursor) and `GameObject`.
 
 Unlike its sibling games, The Hunted predates the YAML-driven panel system: its UI is hand-rolled
 in `src/menu.py` and `src/renderer.py`, and its configuration is plain Python constants in
@@ -75,7 +74,6 @@ browser build opens the popup because it can't close its tab.
 | `_audio` | `AudioManager` | Two music tracks (menu and game) on the default mixer |
 | `_renderer` | `GameRenderer` | Level-select and in-game drawing |
 | `_combat` | `CombatSystem` | Bullet physics, contact damage, round transitions |
-| `_cursor` | `Cursor` | The custom mouse cursor (normal, click, click2, help and writing states) |
 
 ## Players, roles and input
 
@@ -114,7 +112,7 @@ None. Scores and round state stay in memory.
 
 ## Tests and checks
 
-`tests/` holds the app's own logic tests (physics, combat, AI, menu, renderer, cursor, countdown,
+`tests/` holds the app's own logic tests (physics, combat, AI, menu, renderer, cursor states, countdown,
 asset sources, devlog index); `tests/conftest.py` runs pygame headless. `scripts/smoke_test.py`
 boots the real `Game().run()` headless. CI also runs ruff, codespell and mypy; the commands are in
 [CONTRIBUTING.md](../CONTRIBUTING.md).
