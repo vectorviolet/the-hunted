@@ -74,7 +74,8 @@ class Game(Application):
             antialias=False,
         )
         self.version_label.enabled = True
-        self.version_label.text
+        if not self.version_label.text.startswith("v"):
+            raise RuntimeError(f"Unexpected game version {self.version_label.text!r}")
 
         # fixed_aspect=True locks self.window to (VIRTUAL_W, VIRTUAL_H) --
         # Hunted's entire layout (platforms, HUD, buttons) is hand-authored

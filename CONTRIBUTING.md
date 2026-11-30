@@ -74,7 +74,7 @@ Never add an asset whose origin and license you can't state.
 4. A feature or design-decision PR adds or updates an entry in [`docs/devlog/`](docs/devlog/README.md)
    (`YYYY-MM-DD-short-title.md`: context, options with screenshots, decision, rejected, result);
    an architecture choice gets an ADR in [`docs/decisions/`](docs/decisions/README.md). Add the file,
-   then run `uv run python -m pygamine.devtools.devlog_index gen` to rebuild the index tables (never edit them
+   then run `uv run python -m pygamine.devtools.devlog_index --generator "python -m pygamine.devtools.devlog_index gen" gen` to rebuild the index tables (never edit them
    by hand; `tests/test_devlog_index.py` fails when they are stale). Add a line to
    [CHANGELOG.md](CHANGELOG.md) for what players see.
 5. `main` is protected: changes land through a pull request whose required checks pass.

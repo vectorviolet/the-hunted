@@ -34,7 +34,7 @@ architecture overview are in [CONTRIBUTING.md](CONTRIBUTING.md) and
 ## Store page
 
 The itch.io page's settings are `docs/store/store.yaml`; `docs/store/description.html` and
-`CHECKLIST.md` are generated from it by `uv run python -m pygamine.devtools.store gen` (never edit them by
+`CHECKLIST.md` are generated from it by `uv run python scripts/gen_store.py gen` (never edit them by
 hand; `tests/test_store.py` fails when they're stale or the YAML disagrees with the repo). A change
 players see updates the YAML in the same PR; the owner pastes. The weekly workflow
 (`.github/workflows/store-drift.yml`, pygamine's reusable one, pinned) compares the public page; bump its two
@@ -54,5 +54,5 @@ Every feature or design-decision PR adds or updates an entry in `docs/devlog/`
 (`YYYY-MM-DD-short-title.md`); architecture choices get an ADR in `docs/decisions/`
 (`NNNN-short-title.md`). Each entry carries an `<!-- index | refs: #N, PR #M -->` comment right
 under its heading (see the READMEs' templates). The index tables in both READMEs are generated:
-add your entry file, run `uv run python -m pygamine.devtools.devlog_index gen`, and never edit the tables by
+add your entry file, run `uv run python -m pygamine.devtools.devlog_index --generator "python -m pygamine.devtools.devlog_index gen" gen`, and never edit the tables by
 hand. `tests/test_devlog_index.py` fails in CI if a table is out of date.

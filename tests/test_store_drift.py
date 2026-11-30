@@ -8,10 +8,11 @@ from pathlib import Path
 import pytest
 from pygamine.devtools import store, store_drift
 from pygamine.devtools.store_testing import StoreDriftChecks
+from store_config import load_config
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "tests" / "fixtures" / "itch_the_hunted.html"
-CONFIG = store.StoreConfig(root=ROOT)
+CONFIG = load_config()
 
 
 class TestStoreDrift(StoreDriftChecks):

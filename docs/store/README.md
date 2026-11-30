@@ -5,7 +5,7 @@ API for editing a page. Its settings are data now:
 
 - [`store.yaml`](store.yaml): the one source for every edit-page field. Edit this.
 - [`description.html`](description.html) and [`CHECKLIST.md`](CHECKLIST.md): generated from it by
-  `uv run python -m pygamine.devtools.store gen` (never edit them by hand; `tests/test_store.py` fails when
+  `uv run python scripts/gen_store.py gen` (never edit them by hand; `tests/test_store.py` fails when
   they're stale). Paste the description in HTML mode and set the fields the checklist lists.
 - `cover.png` (630x500) and `candidates/`: the three cover candidates; the live page uses
   `a-menu-scene.png` (the title card: both characters on the menu backdrop).
@@ -58,4 +58,4 @@ candidates, `cover.png` and the social preview. Pass step names to run only some
 devlog images are capped at 1280 px wide.
 
 When the game changes in a way players see (controls, levels, modes), update `store.yaml` in the
-same PR, run `python -m pygamine.devtools.store gen`, and the owner pastes the result.
+same PR, run `uv run python scripts/gen_store.py gen`, and the owner pastes the result.
