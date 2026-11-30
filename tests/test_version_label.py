@@ -36,8 +36,7 @@ def draws(game, monkeypatch):
 def plate_only(game, monkeypatch):
     """The label without its glyphs (a transparent image), so a test reads what is
     really drawn behind the text: the plate over the backdrop."""
-    blank = pygame.Surface(game._version_image.get_size(), pygame.SRCALPHA)
-    monkeypatch.setattr(game, "_version_image", blank)
+    monkeypatch.setattr(game.version_label, "draw", lambda surface: None)
 
 
 def _show(game, state, page=PAGE_MAIN, two_players=False, countdown=IDLE):
@@ -82,7 +81,7 @@ def test_the_text_is_readable_on_every_menu_screen(
     game, draws, plate_only, state, page, two_players
 ):
     _show(game, state, page, two_players)
-    rect = game.version_label_rect()
+    rect = game.version_label.rect(game.window)
     assert draws == [1]
 
     worst = min(
@@ -96,10 +95,10 @@ def test_the_text_is_readable_on_every_menu_screen(
 
 def test_the_label_shows_the_version_in_the_corner_in_pixel_font(game):
     _show(game, Game.STATE_MENU)
-    rect = game.version_label_rect()
+    rect = game.version_label.rect(game.window)
 
-    assert game._version_text == game_version()
-    assert game._version_text.startswith("v")
+    assert game.version_label.text == game_version()
+    assert game.version_label.text.startswith("v")
     assert game.window.get_rect().contains(rect)
     pixels = {
         tuple(game.window.get_at((x, y)))[:3]
@@ -126,7 +125,7 @@ def test_it_is_not_drawn_during_a_round(game, draws):
 
 
 def _plate(game) -> pygame.Rect:
-    return game.version_label_rect().inflate(*settings.VERSION_PLATE_PADDING)
+    return game.version_label.rect(game.window).inflate(*settings.VERSION_PLATE_PADDING)
 
 
 def test_it_covers_no_button_on_any_menu_page(game):

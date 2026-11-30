@@ -1,4 +1,5 @@
 import pygame
+from pygamine import wrap_text
 
 from background import load_background
 from buttons import (
@@ -73,20 +74,6 @@ TITLE_FONT_SIZE, TEXT_FONT_SIZE = (
 )  # whole multiples of Jacquard 12's / Silkscreen's grid
 
 
-def wrap_words(text: str, font: pygame.font.Font, width: int) -> list[str]:
-    """`text` split at spaces into lines no wider than `width` (a lone long word stays whole)."""
-    lines: list[str] = []
-    current = ""
-    for word in text.split():
-        candidate = f"{current} {word}" if current else word
-        if current and font.size(candidate)[0] > width:
-            lines.append(current)
-            current = word
-        else:
-            current = candidate
-    return [*lines, current] if current else lines
-
-
 class Menu:
     """The main menu and its pages: PLAY / CREDITS / EXIT, the mode menu, the credits and the
     web build's "Thanks for playing" popup. `Game` decides what a click does; the menu knows the
@@ -157,7 +144,7 @@ class Menu:
             rows.append((heading, settings.GOLD, CREDITS_GAP if rows else 0))
             for line in lines:
                 rows += [
-                    (part, BONE, 0) for part in wrap_words(line, self._font_sm, width)
+                    (part, BONE, 0) for part in wrap_text(self._font_sm, line, width)
                 ]
         height = sum(CREDITS_LINE + gap for _, _, gap in rows)
         surface = pygame.Surface((CREDITS_VIEW.width, height), pygame.SRCALPHA)

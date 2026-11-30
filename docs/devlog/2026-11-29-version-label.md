@@ -64,7 +64,9 @@ Before and after, the main menu:
   bottom edge anyway.
 - **A generated version file:** see ADR 0007; the builds bundle `pyproject.toml` instead
   (`hunted.spec`, `scripts/build_web.py`).
-- **The engine's `version_label` drawing:** anti-aliased text, against the pixel-font rule.
+- **The engine's `version_label` drawing:** at the time it anti-aliased its text, against the pixel-font
+  rule. With `VersionLabelStyle(antialias=False)` (pygamine #74) it renders the same pixels as the game's
+  own label did, so the game now uses it and only draws the INK plate itself.
 
 ## Result
 

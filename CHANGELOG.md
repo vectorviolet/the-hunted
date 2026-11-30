@@ -17,6 +17,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Development
 
+- Adopted pygamine's shared tooling ([#42](https://github.com/vectorviolet/the-hunted/issues/42)): the browser build, the store generator and drift check, the devlog index generator and the codespell word list now come from the engine, so their local copies are gone. The browser loader no longer draws Chrome's white focus frame around the game, and the web bundle ships PyYAML's license. The notice pill and the version label render hard-edged text through the engine's own options, the credits wrap with the engine's `wrap_text`, and the window icon is set through `Application(window_icon=...)`.
 - The itch.io page's settings live in `docs/store/store.yaml`; `scripts/gen_store.py` renders the description and a field-by-field checklist from it and checks it against the repo (the tests run `--check`), and a weekly workflow compares the public page with it and keeps one issue open while they differ. The macOS first-launch text now points to System Settings > Privacy & Security > Open Anyway, and the author link is LinkedIn ([devlog](docs/devlog/2026-11-28-store-settings-as-yaml.md)).
 
 ## [0.3.0] – 2026-11-21
