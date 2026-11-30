@@ -1,5 +1,5 @@
 # The hardware cursor
-<!-- index | refs: #44 -->
+<!-- index | refs: #44, PR #45 -->
 
 **Date:** 2026-11-30 · **Area:** UI · **Issue:** [#44](https://github.com/vectorviolet/the-hunted/issues/44)
 
