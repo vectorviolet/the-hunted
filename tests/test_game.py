@@ -577,3 +577,13 @@ def test_the_notice_pill_uses_the_games_font_and_palette(game):
 def test_window_icon_file_exists_and_is_small_square():
     icon = pygame.image.load(settings.WINDOW_ICON)
     assert icon.get_width() == icon.get_height() == 64
+
+
+def test_the_game_sets_its_window_icon_through_the_engine(monkeypatch):
+    icons = []
+    monkeypatch.setattr(pygame.display, "set_icon", icons.append)
+
+    Game()
+
+    assert len(icons) == 1
+    assert icons[0].get_size() == (64, 64)

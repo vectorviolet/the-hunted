@@ -39,7 +39,8 @@ uv run --group dev codespell                              # typos, American Engl
 - **Lint:** `ruff check`: pyflakes, a return type on every function in `src/`, no-self-use and
   complexity limits (see `[tool.ruff.lint]` in `pyproject.toml`).
 - **Spelling:** American English everywhere (code, docs, comments). Real words that codespell
-  flags go in `ignore-words-list` in `pyproject.toml`, with a reason.
+  flags go in `ignore-words-list` in `pyproject.toml`, with a reason. The British-spelling word list
+  is pygamine's (`src/pygamine/pygamine/devtools/codespell-en-us.txt`), so codespell needs the submodule.
 - The `src/pygamine` submodule is excluded from all of these; it has its own setup and CI.
 - The commit that first applied the formatter is in `.git-blame-ignore-revs`. To have `git blame`
   skip it: `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
@@ -73,7 +74,7 @@ Never add an asset whose origin and license you can't state.
 4. A feature or design-decision PR adds or updates an entry in [`docs/devlog/`](docs/devlog/README.md)
    (`YYYY-MM-DD-short-title.md`: context, options with screenshots, decision, rejected, result);
    an architecture choice gets an ADR in [`docs/decisions/`](docs/decisions/README.md). Add the file,
-   then run `uv run python scripts/gen_devlog_index.py` to rebuild the index tables (never edit them
+   then run `uv run python -m pygamine.devtools.devlog_index --generator "python -m pygamine.devtools.devlog_index gen" gen` to rebuild the index tables (never edit them
    by hand; `tests/test_devlog_index.py` fails when they are stale). Add a line to
    [CHANGELOG.md](CHANGELOG.md) for what players see.
 5. `main` is protected: changes land through a pull request whose required checks pass.
@@ -104,9 +105,10 @@ and `hunted-web.zip` to the release once the desktop release succeeded, and push
 
 ### Browser build
 
-`scripts/build_web.py` stages the game and runs [pygbag](https://pypi.org/project/pygbag/) 0.9.3
-(pinned, through `uvx`); it needs internet. `web/main.py` is the browser entry point (it awaits
-`Game().run_async()`); `web/template.tmpl` is the loading page. Build and serve locally from the
+`scripts/build_web.py` is this game's config for pygamine's shared web build (`pygamine.devtools.web_build`),
+which stages the game and runs [pygbag](https://pypi.org/project/pygbag/) (pinned in pygamine, through
+`uvx`); it needs internet. `web/main.py` is the browser entry point (it awaits `Game().run_async()`); the
+loading page is pygamine's template, with this game's title look from the config. Build and serve locally from the
 repo root:
 
 ```bash
@@ -117,7 +119,8 @@ python -m http.server 8000 --bind 127.0.0.1 -d build/web
 Open `http://127.0.0.1:8000` in a focused desktop browser and click the page to start. Use
 `127.0.0.1`, not `localhost`: on a `localhost:` URL pygbag assumes its own dev server and fetches
 pygame from `/cdn/` on it, which `http.server` doesn't serve (black screen, 404 on the wheel).
-`--stage-only` stages the files without pygbag (CI does this). After the first release, enable
+`--stage-only` stages the files without pygbag (CI does this); `--check-limits` checks an existing
+`build/web` against itch.io's HTML5 limits (the release does this). After the first release, enable
 **This file will be played in the browser** on the itch.io upload and pick the embed size
 (960x540, 16:9, is the game's canvas). Design: [ADR 0001](docs/decisions/0001-web-build.md).
 

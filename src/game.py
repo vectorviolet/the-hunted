@@ -1,8 +1,7 @@
 import random
 
 import pygame
-from pygamine import Application, game_version, web
-from pygamine.app.notice import PillStyle
+from pygamine import Application, PillStyle, VersionLabelStyle, web
 from pygamine import Mouse
 from pygamine import SplashScreen, standard_splash_media
 import settings
@@ -38,8 +37,6 @@ class Game(Application):
         self._cursor = Cursor()
         _mouse = Mouse()
         _mouse.cursor = self._cursor
-        # Before the first set_mode(): X11 and macOS apply the icon only if it is set first.
-        pygame.display.set_icon(pygame.image.load(settings.WINDOW_ICON))
 
         super().__init__(
             size=(settings.VIRTUAL_W, settings.VIRTUAL_H),
@@ -47,27 +44,38 @@ class Game(Application):
             fps=settings.FPS,
             mouse=_mouse,
             fixed_aspect=True,
+            # The engine sets it before the first set_mode(), where X11 and macOS apply it.
+            window_icon=settings.WINDOW_ICON,
             # The game has no saves, so "private windows don't keep your progress" is false.
             private_window_notice=False,
         )
         _mouse.set_cursor_visible(False)
 
-        # The engine's notice pill (the F11 label) in the game's font and palette. The engine
-        # renders its text anti-aliased; the pill's font has no switch for that.
+        # The engine's notice pill (the F11 label) in the game's font and palette, with
+        # hard-edged text (pixel-font rule).
         self.notice_slot.style = PillStyle(
             font=pygame.font.Font(settings.UI_FONT, settings.VERSION_LABEL_FONT_SIZE),
             text_color=settings.BONE,
             background=(*settings.INK, 230),
             padding=(16, 8),
             corner_radius=6,
+            antialias=False,
         )
-        # The version in the menus' corner, drawn here (not by the engine's version_label,
-        # which anti-aliases) so it follows the pixel-font rule. game_version() raises when
-        # pyproject.toml is missing from the build, so a broken bundle fails at start-up.
-        self._version_text = game_version()
-        self._version_image = pygame.font.Font(
-            settings.UI_FONT, settings.VERSION_LABEL_FONT_SIZE
-        ).render(self._version_text, False, settings.VERSION_LABEL_COLOR)
+        # The version in the menus' corner: the engine's label, hard-edged (pixel-font rule)
+        # and opaque; `_draw_version_label` puts the game's INK plate behind it. Reading the
+        # text now makes a bundle without pyproject.toml fail at start-up (game_version()
+        # raises) instead of at the first menu frame.
+        self.version_label.style = VersionLabelStyle(
+            font_file=settings.UI_FONT,
+            font_size=settings.VERSION_LABEL_FONT_SIZE,
+            color=settings.VERSION_LABEL_COLOR,
+            opacity=255,
+            margin=settings.VERSION_LABEL_MARGIN,
+            antialias=False,
+        )
+        self.version_label.enabled = True
+        if not self.version_label.text.startswith("v"):
+            raise RuntimeError(f"Unexpected game version {self.version_label.text!r}")
 
         # fixed_aspect=True locks self.window to (VIRTUAL_W, VIRTUAL_H) --
         # Hunted's entire layout (platforms, HUD, buttons) is hand-authored
@@ -228,21 +236,14 @@ class Game(Application):
                 self._score_surfs,
             )
 
-    def version_label_rect(self) -> pygame.Rect:
-        """Where the version text goes: the canvas's bottom-right corner."""
-        margin = settings.VERSION_LABEL_MARGIN
-        return self._version_image.get_rect(
-            bottomright=(settings.VIRTUAL_W - margin, settings.VIRTUAL_H - margin)
-        )
-
     def _draw_version_label(self) -> None:
         """The version in the bottom-right corner of a menu page, on a dark plate: the
         backdrop under it (stone ground, bright brick edges) is too uneven for any one text
         color to reach WCAG 4.5:1. Called by the menu screens only, never during a round."""
-        rect = self.version_label_rect()
+        rect = self.version_label.rect(self.window)
         plate = rect.inflate(*settings.VERSION_PLATE_PADDING)
         pygame.draw.rect(self.window, settings.INK, plate, border_radius=3)
-        self.window.blit(self._version_image, rect)
+        self.version_label.draw(self.window)
 
     # -------------------------------------------------------------------- menu
 

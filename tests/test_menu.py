@@ -8,6 +8,7 @@ from cursor import CLICK, CLICK2, NORMAL
 from entities import Player
 from menu import (
     BUTTONS,
+    CREDITS_LINE,
     CREDITS_VIEW,
     IDLE,
     PAGE_CREDITS,
@@ -16,7 +17,6 @@ from menu import (
     PANELS,
     SCROLL_STEP,
     Menu,
-    wrap_words,
 )
 
 
@@ -159,22 +159,14 @@ def test_scrolling_moves_the_credits_on_screen(world, input_handler):
     assert frame(menu, world, input_handler) != top
 
 
-def test_wrap_words_breaks_at_spaces_to_fit_the_width():
-    font = pygame.font.Font(settings.UI_FONT, 16)
-    text = "one two three four five six seven eight nine ten"
-    width = font.size("one two three")[0] + 1
+def test_a_credits_line_wider_than_the_view_wraps_onto_more_rows():
+    menu = make_menu()
+    one_row = menu._render_credits([("Heading", ["short"])]).get_height()
+    long_line = " ".join(["word"] * 40)
 
-    lines = wrap_words(text, font, width)
+    wrapped = menu._render_credits([("Heading", [long_line])]).get_height()
 
-    assert " ".join(lines) == text
-    assert len(lines) > 1
-    assert all(font.size(line)[0] <= width for line in lines)
-
-
-def test_wrap_words_keeps_a_word_that_is_too_long_whole():
-    font = pygame.font.Font(settings.UI_FONT, 16)
-
-    assert wrap_words("supercalifragilistic", font, 10) == ["supercalifragilistic"]
+    assert wrapped >= one_row + CREDITS_LINE
 
 
 def test_draw_at_full_countdown_shows_the_page_and_the_hovered_cursor(
