@@ -27,6 +27,7 @@ class FakeMouse:
         self.cursor_state = settings.CURSOR_ARROW
 
     def set_cursor_state(self, state):
+        assert state in settings.CURSORS, f"unknown cursor state {state!r}"
         self.cursor_state = state
 
 

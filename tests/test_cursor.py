@@ -71,6 +71,17 @@ def test_game_registers_the_three_states_at_startup(monkeypatch):
 
     game = Game()
 
-    assert calls == [(settings.CURSORS, {"initial": settings.CURSOR_ARROW})]
-    assert game.mouse.cursor_state == settings.CURSOR_ARROW
+    assert calls == [(settings.CURSORS, {})]
     assert game.mouse.cursor is None  # no software sprite cursor any more
+
+
+def test_the_splash_has_no_cursor_and_the_menu_gets_the_arrow():
+    game = Game()
+    game.splash = None  # nothing to play; only the cursor handover is under test
+
+    assert not pygame.mouse.get_visible()  # hidden until the splash is over
+
+    game.show_splash()
+
+    assert pygame.mouse.get_visible()
+    assert game.mouse.cursor_state == settings.CURSOR_ARROW

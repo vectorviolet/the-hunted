@@ -47,8 +47,9 @@ class Game(Application):
             private_window_notice=False,
         )
         # The OS draws the cursor (it never lags a frame behind the mouse); pygamine scales it
-        # with the window.
-        _mouse.set_cursors(settings.CURSORS, initial=settings.CURSOR_ARROW)
+        # with the window. Hidden until the splash is over: the splash has no cursor.
+        _mouse.set_cursors(settings.CURSORS)
+        _mouse.set_cursor_visible(False)
 
         # The engine's notice pill (the F11 label) in the game's font and palette, with
         # hard-edged text (pixel-font rule).
@@ -171,6 +172,8 @@ class Game(Application):
 
     def show_splash(self) -> None:
         super().show_splash()
+        self.mouse.set_cursor_state(settings.CURSOR_ARROW)
+        self.mouse.set_cursor_visible(True)
         # Only now: the splash plays the publisher clip's own audio first.
         self._audio.play_menu()
 
