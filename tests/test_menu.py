@@ -4,7 +4,6 @@ import pytest
 import settings
 from buttons import BTN_HOVER, BTN_NORMAL, BTN_PRESSED, LABEL_OFFSET, make_button
 from countdown import END_FRAME
-from cursor import CLICK, CLICK2, NORMAL
 from entities import Player
 from menu import (
     BUTTONS,
@@ -20,19 +19,19 @@ from menu import (
 )
 
 
-class FakeCursor:
-    """Records the states Menu asks for; a real Cursor's images are irrelevant to
+class FakeMouse:
+    """Records the cursor state Menu asks for; the real cursor's images are irrelevant to
     Menu's own hover/click-state logic under test here."""
 
     def __init__(self):
-        self.state = NORMAL
+        self.cursor_state = settings.CURSOR_ARROW
 
-    def set_state(self, state):
-        self.state = state
+    def set_cursor_state(self, state):
+        self.cursor_state = state
 
 
 def make_menu(page=PAGE_MAIN):
-    menu = Menu(960, 540, FakeCursor())
+    menu = Menu(960, 540, FakeMouse())
     menu.go_to(page)
     return menu
 
@@ -71,7 +70,7 @@ def test_a_pages_buttons_sit_inside_its_panel(page):
 
 
 def test_the_main_menu_opens_with_play_credits_and_exit():
-    menu = Menu(960, 540, FakeCursor())
+    menu = Menu(960, 540, FakeMouse())
 
     assert menu.page == PAGE_MAIN
     assert list(menu.button_rects()) == ["play", "credits", "exit"]
@@ -179,7 +178,7 @@ def test_draw_at_full_countdown_shows_the_page_and_the_hovered_cursor(
 
     menu.draw(surface, countdown=IDLE, p1=p1)
 
-    assert menu.cursor.state == CLICK
+    assert menu.mouse.cursor_state == settings.CURSOR_HAND
 
 
 def test_draw_switches_the_cursor_with_the_button_state(world, input_handler):
@@ -190,11 +189,11 @@ def test_draw_switches_the_cursor_with_the_button_state(world, input_handler):
 
     menu.update_pointer(center, pressed=True)
     menu.draw(surface, countdown=IDLE, p1=p1)
-    assert menu.cursor.state == CLICK2
+    assert menu.mouse.cursor_state == settings.CURSOR_GRAB
 
     menu.update_pointer((0, 0), pressed=False)
     menu.draw(surface, countdown=IDLE, p1=p1)
-    assert menu.cursor.state == NORMAL
+    assert menu.mouse.cursor_state == settings.CURSOR_ARROW
 
 
 def test_the_three_button_states_look_different():
@@ -255,11 +254,11 @@ def test_cursor_goes_back_to_normal_once_the_countdown_runs(world, input_handler
     p1 = Player(world, (100, 100), input_handler)
     menu.update_pointer(menu.button_rects()["play"].center, pressed=True)
     menu.draw(surface, countdown=IDLE, p1=p1)
-    assert menu.cursor.state == CLICK2
+    assert menu.mouse.cursor_state == settings.CURSOR_GRAB
 
     menu.draw(surface, countdown=10, p1=p1)
 
-    assert menu.cursor.state == NORMAL
+    assert menu.mouse.cursor_state == settings.CURSOR_ARROW
 
 
 def test_a_pressed_buttons_label_sits_lower_than_a_raised_ones():

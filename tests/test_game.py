@@ -10,7 +10,6 @@ import pygame
 import pytest
 
 import settings
-from cursor import CLICK, NORMAL
 from countdown import END_FRAME
 from game import Game
 from input_handler import AIInputHandler
@@ -469,19 +468,19 @@ def test_update_level_select_switches_the_cursor_state_when_hovering_a_card(game
 
     game.mouse.position = rect.center
     game._update_level_select()
-    assert game._cursor.state == CLICK
+    assert game.mouse.cursor_state == settings.CURSOR_HAND
 
     game.mouse.position = (0, 0)  # outside every card
     game._update_level_select()
-    assert game._cursor.state == NORMAL
+    assert game.mouse.cursor_state == settings.CURSOR_ARROW
 
 
 def test_entering_the_game_resets_the_cursor_to_the_arrow(game):
-    game._cursor.set_state(CLICK)
+    game.mouse.set_cursor_state(settings.CURSOR_HAND)
 
     game._enter_game()
 
-    assert game._cursor.state == NORMAL
+    assert game.mouse.cursor_state == settings.CURSOR_ARROW
 
 
 def test_update_game_awards_a_point_and_starts_a_new_round_on_a_kill(game, monkeypatch):

@@ -1,79 +1,76 @@
 import pygame
-import pytest
+from pygamine import Mouse
 
-from cursor import CLICK, CLICK2, NORMAL, Cursor
+import settings
+from game import Game
 
-STATES = (NORMAL, CLICK, CLICK2)
-
-
-def test_starts_in_the_normal_state_with_the_size_of_its_image():
-    cursor = Cursor()
-
-    assert cursor.state == NORMAL
-    assert cursor.rect.size == (18, 28)
+STATES = (settings.CURSOR_ARROW, settings.CURSOR_HAND, settings.CURSOR_GRAB)
 
 
-@pytest.mark.parametrize("state", STATES)
-def test_set_state_switches_to_every_known_state(state):
-    cursor = Cursor()
-
-    cursor.set_state(state)
-
-    assert cursor.state == state
+def _image(state):
+    return pygame.image.load(settings.CURSORS[state][0])
 
 
-def test_set_state_rejects_an_unknown_state_and_keeps_the_old_one():
-    cursor = Cursor()
-    cursor.set_state(CLICK)
-
-    with pytest.raises(AssertionError):
-        cursor.set_state("pikachu")
-
-    assert cursor.state == CLICK
+def _opaque_in_row(image, y):
+    return [x for x in range(image.get_width()) if image.get_at((x, y)).a > 0]
 
 
-@pytest.mark.parametrize(
-    ("state", "tip"),
-    [
-        (NORMAL, "topleft"),  # the arrow's tip is its top-left corner
-        (CLICK, "midtop"),  # the pointing finger is the top of the hand
-    ],
-)
-def test_draw_puts_the_tip_on_the_mouse_position(state, tip):
-    cursor = Cursor()
-    cursor.set_state(state)
-    cursor.rect.x, cursor.rect.y = 40, 40
-    surface = pygame.Surface((100, 100), pygame.SRCALPHA)
-
-    cursor.draw(surface)
-
-    bounds = surface.get_bounding_rect()
-    tip_x, tip_y = getattr(bounds, tip)
-    assert abs(tip_y - 40) <= 1
-    assert abs(tip_x - 40) <= (4 if tip == "midtop" else 2)
+def test_cursor_states_are_the_arrow_hand_and_grab_with_their_hotspots():
+    assert {state: spot for state, (_, spot) in settings.CURSORS.items()} == {
+        settings.CURSOR_ARROW: (0, 0),
+        settings.CURSOR_HAND: (8, 0),
+        settings.CURSOR_GRAB: (12, 14),
+    }
 
 
-def test_draw_centers_the_closed_hand_on_the_mouse_position():
-    cursor = Cursor()
-    cursor.set_state(CLICK2)
-    cursor.rect.x, cursor.rect.y = 40, 40
-    surface = pygame.Surface((100, 100), pygame.SRCALPHA)
-
-    cursor.draw(surface)
-
-    cx, cy = surface.get_bounding_rect().center
-    assert abs(cx - 40) <= 2
-    assert abs(cy - 40) <= 2
+def test_every_hotspot_is_inside_its_image():
+    for state, (_, (x, y)) in settings.CURSORS.items():
+        width, height = _image(state).get_size()
+        assert 0 <= x < width
+        assert 0 <= y < height
 
 
-def test_each_state_draws_a_different_image():
-    drawn = {}
-    for state in STATES:
-        cursor = Cursor()
-        cursor.set_state(state)
-        cursor.rect.x, cursor.rect.y = 40, 40
-        surface = pygame.Surface((100, 100), pygame.SRCALPHA)
-        cursor.draw(surface)
-        drawn[state] = pygame.image.tobytes(surface, "RGBA")
+def test_the_arrow_hotspot_is_on_an_opaque_tip_pixel():
+    image = _image(settings.CURSOR_ARROW)
 
-    assert len(set(drawn.values())) == len(STATES)
+    assert image.get_at(settings.CURSORS[settings.CURSOR_ARROW][1]).a > 0
+
+
+def test_the_hand_hotspot_is_on_the_top_row_fingertip():
+    image = _image(settings.CURSOR_HAND)
+    hot_x, hot_y = settings.CURSORS[settings.CURSOR_HAND][1]
+
+    assert hot_y == 0
+    assert hot_x in _opaque_in_row(image, 0)
+
+
+def test_the_grab_hotspot_is_the_middle_of_the_closed_hand():
+    image = _image(settings.CURSOR_GRAB)
+    hot_x, hot_y = settings.CURSORS[settings.CURSOR_GRAB][1]
+    bounds = image.get_bounding_rect()
+
+    assert (hot_x, hot_y) == bounds.center
+    assert image.get_at((hot_x, hot_y)).a > 0
+
+
+def test_each_state_has_a_different_image():
+    images = {pygame.image.tobytes(_image(state), "RGBA") for state in STATES}
+
+    assert len(images) == len(STATES)
+
+
+def test_game_registers_the_three_states_at_startup(monkeypatch):
+    calls = []
+    real = Mouse.set_cursors
+
+    def spy(self, states, **kwargs):
+        calls.append((dict(states), kwargs))
+        real(self, states, **kwargs)
+
+    monkeypatch.setattr(Mouse, "set_cursors", spy)
+
+    game = Game()
+
+    assert calls == [(settings.CURSORS, {"initial": settings.CURSOR_ARROW})]
+    assert game.mouse.cursor_state == settings.CURSOR_ARROW
+    assert game.mouse.cursor is None  # no software sprite cursor any more

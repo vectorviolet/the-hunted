@@ -124,7 +124,6 @@ src/menu.py            The menu pages (main, mode, credits, web popup): layout, 
 src/credits.py         The credits text: credits_data.py, generated from assets/SOURCES.yaml
 src/renderer.py        Level-select + in-game drawing
 src/audio.py           Menu / game music
-src/cursor.py          Custom multi-state cursor
 src/settings.py        Physics, combat, the palette colors, and 3 level layouts (960x540 canvas)
 src/util/              Frozen-build resource path resolution, the browser check
 web/                   Browser build: pygbag entry point, loader page, icon

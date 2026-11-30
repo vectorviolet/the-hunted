@@ -1,5 +1,5 @@
 import pygame
-from pygamine import wrap_text
+from pygamine import Mouse, wrap_text
 
 from background import load_background
 from buttons import (
@@ -12,7 +12,6 @@ from buttons import (
 )
 from countdown import CountdownGraphic, countdown_step
 from credits import CreditSection, load_credit_sections
-from cursor import CLICK, CLICK2, NORMAL
 from entities import Platform
 from pixelart import nine_slice
 import settings
@@ -79,8 +78,8 @@ class Menu:
     web build's "Thanks for playing" popup. `Game` decides what a click does; the menu knows the
     layout, the hover state and the scrolling, and draws the current `page`."""
 
-    def __init__(self, window_w: int, window_h: int, cursor) -> None:
-        self.cursor = cursor
+    def __init__(self, window_w: int, window_h: int, mouse: Mouse) -> None:
+        self.mouse = mouse
         self.window_w = window_w
         self.window_h = window_h
         self.page = PAGE_MAIN
@@ -210,11 +209,15 @@ class Menu:
 
         # The buttons only exist before the countdown starts; afterwards it is a plain arrow.
         if showing:
-            self.cursor.set_state(
-                CLICK if self._hover else CLICK2 if self._pressed else NORMAL
+            self.mouse.set_cursor_state(
+                settings.CURSOR_HAND
+                if self._hover
+                else settings.CURSOR_GRAB
+                if self._pressed
+                else settings.CURSOR_ARROW
             )
         else:
-            self.cursor.set_state(NORMAL)
+            self.mouse.set_cursor_state(settings.CURSOR_ARROW)
 
         step = countdown_step(countdown)
         if step is not None:
