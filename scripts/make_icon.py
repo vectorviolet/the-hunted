@@ -1,4 +1,4 @@
-"""Build the app icon files from one of the AI-generated candidates in scripts/icons/.
+"""Build the app icon files from one of the AI-generated candidates in art/icon/.
 
     uv run python scripts/make_icon.py          # default candidate (DEFAULT)
     uv run python scripts/make_icon.py b        # another one: cand_b.png
@@ -22,7 +22,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame
 
 ROOT = Path(__file__).resolve().parent.parent
-CANDIDATES = ROOT / "scripts" / "icons"
+CANDIDATES = ROOT / "art" / "icon"
 DEFAULT = "a"
 ICO_SIZES = (16, 32, 48, 256)
 WINDOW_ICON_SIZE = 64
