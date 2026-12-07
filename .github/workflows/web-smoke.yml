@@ -1,0 +1,22 @@
+name: Web smoke
+
+# Builds the browser bundle and starts it in headless Chrome: clicks "CLICK TO PLAY" and
+# waits until the game runs its first frame. The work is pygamine's reusable workflow (ADR
+# 0012 there); this file only gives it the trigger and the pinned version. It needs the
+# network (pygbag's CDN), so it is NOT a required check and does not run on pull requests;
+# run it by hand from the Actions tab after touching the web build. `pygamine-ref` must be
+# the same ref as after the `@`, so the workflow and the tools it runs are one version. Bump
+# both together with the submodule.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    uses: vectorviolet/pygamine/.github/workflows/web-smoke.yml@v1.1.0
+    with:
+      pygamine-ref: v1.1.0

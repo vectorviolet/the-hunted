@@ -119,6 +119,16 @@ python -m http.server 8000 --bind 127.0.0.1 -d build/web
 Open `http://127.0.0.1:8000` in a focused desktop browser and click the page to start. Use
 `127.0.0.1`, not `localhost`: on a `localhost:` URL pygbag assumes its own dev server and fetches
 pygame from `/cdn/` on it, which `http.server` doesn't serve (black screen, 404 on the wheel).
+To check that the built bundle starts, run pygamine's browser smoke test on it (headless Chrome, needs
+Chrome and the network; it clicks "CLICK TO PLAY" and waits for the first frame):
+
+```bash
+uv run python -m pygamine.devtools.web_smoke --bundle build/web --out build/web-smoke
+```
+
+CI runs the same check in [`.github/workflows/web-smoke.yml`](.github/workflows/web-smoke.yml) on pushes
+to `main` and on demand (**Run workflow**). It is not a required check and does not run on pull
+requests; bump its two refs together with the submodule.
 `--stage-only` stages the files without pygbag (CI does this); `--check-limits` checks an existing
 `build/web` against itch.io's HTML5 limits (the release does this). After the first release, enable
 **This file will be played in the browser** on the itch.io upload and pick the embed size
