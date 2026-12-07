@@ -6,6 +6,9 @@ other precondition it needs) before acting, so sharing the instance across
 tests in this file is safe -- exactly the pattern scripts/smoke_test.py
 itself follows by cycling one Game() through every state in sequence."""
 
+import platform
+import types
+
 import pygame
 import pytest
 
@@ -561,9 +564,15 @@ def test_the_browser_build_shows_no_private_window_notice(monkeypatch):
     # The game has no saves, so the engine's "private windows don't keep progress" is false.
     monkeypatch.setattr("pygamine.web.is_web", lambda: True)
     monkeypatch.setattr("pygamine.web.watch_fullscreen", lambda: None)
+    # After the first frame the engine tells the page the game is up (`announce_running()`),
+    # which needs pygbag's `platform.window`; a bare object stands in for the page.
+    window = types.SimpleNamespace()
+    monkeypatch.setattr(platform, "window", window, raising=False)
     browser_game = Game()
     browser_game._frame()
     assert browser_game.notice_slot.text == ""
+    # The first frame ran (it announced itself), so the empty notice above means something.
+    assert window.pygamineRunning is True
 
 
 def test_the_notice_pill_uses_the_games_font_and_palette(game):
