@@ -24,6 +24,7 @@ PR. "Owner" is the project owner; "Claude" is the Claude Code session that imple
 | 2026-11-28 | [Store settings as YAML, a generated description and a drift check](2026-11-28-store-settings-as-yaml.md) | Docs, release | #35, PR #36 |
 | 2026-11-29 | [The version in the menus](2026-11-29-version-label.md) | UI | #38 |
 | 2026-11-30 | [The hardware cursor](2026-11-30-hardware-cursor.md) | UI | #44, PR #45 |
+| 2026-12-10 | [Debug borders on F2](2026-12-10-debug-borders.md) | Tooling | #49, PR #54 |
 <!-- index:end -->
 
 ## Adding an entry

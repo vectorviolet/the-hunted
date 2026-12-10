@@ -77,6 +77,7 @@ PLUM = (108, 77, 110)  # plate edges
 CRIMSON = (159, 27, 41)  # P2's plate edge, title shadows
 SLATE = (79, 88, 112)  # P1's plate edge
 GOLD = (243, 190, 81)  # hints, bullets
+DEBUG_HITBOX = (0, 200, 255)  # F2: the boxes the combat tests (hitboxes, shots)
 BULLET_COLOR = GOLD
 
 
