@@ -30,17 +30,28 @@ def game():
 
 
 @pytest.fixture(autouse=True)
-def keys_off(game):
-    game._show_debug_borders = False
-    game._is_in_debug_mode = False
-    game._countdown = IDLE
-    game.mouse.position = (0, 0)
+def clean_game(game):
+    """Every test starts with both keys off and the players reset, and leaves nothing
+    behind whether or not its asserts pass."""
+
+    def reset():
+        game._show_debug_borders = False
+        game._is_in_debug_mode = False
+        game._countdown = IDLE
+        game._world.bullets.clear()
+        game._reset_players()
+        game.mouse.position = (0, 0)
+
+    reset()
+    yield
+    reset()
 
 
 def show(game_, screen):
     """Puts the game on `screen` (the menu on its main page)."""
     game_._menu.go_to(PAGE_MAIN)
     if screen == "game":
+        game_._reset_players()
         game_._current_level = 0
         game_._enter_game()
     else:
@@ -129,7 +140,6 @@ def test_the_round_outlines_ground_platforms_and_bullets(game):
             plat.x, plat.y, plat.width, plat.height
         )
     assert by_name["bullet 1"] == game._world.bullets[0].rect
-    game._world.bullets.clear()
 
 
 def test_the_topmost_box_under_the_mouse_is_hovered():
@@ -239,7 +249,7 @@ def test_f2_alone_does_not_ask_for_the_panels_lines(game, monkeypatch):
 def test_f1_lines_count_what_the_screen_holds(game, screen, expected):
     show(game, screen)
 
-    assert game.debug_lines() == expected
+    assert game.debug_lines()[:-1] == expected  # the last line is the hovered box
 
 
 def test_f1_counts_follow_the_bullets_in_the_air(game):
@@ -247,7 +257,6 @@ def test_f1_counts_follow_the_bullets_in_the_air(game):
     game._world.bullets.append(Projectile(100, 200, 4, (255, 0, 0), 1))
 
     assert game.debug_lines()[1].endswith("bullets: 1")
-    game._world.bullets.clear()
 
 
 def test_platform_rect_is_where_it_is_drawn():
@@ -261,3 +270,26 @@ def test_player_rect_is_the_sprite_blit_area(game):
     player.x, player.y = 123.7, 45.2
 
     assert player.rect == pygame.Rect(123, 45, player.width, player.height)
+
+
+def test_a_button_over_a_player_is_hovered_not_the_player(game):
+    game._menu.go_to(PAGE_MAIN)
+    button = game._menu.button_rects()["play"]
+    game._p1.x, game._p1.y = button.centerx - 32, button.centery - 32
+    game._p1._update_hitbox()
+    boxes = menu_boxes(game._menu, True, game._p1, None)
+
+    assert any(
+        b.rect.collidepoint(button.center) for b in boxes[:2]
+    )  # the player is there
+    assert box_at(boxes, button.center).name == "button play"
+
+
+def test_f1_names_the_hovered_box(game):
+    show(game, "menu")
+    play = game._menu.button_rects()["play"]
+
+    game.mouse.position = play.center
+    assert game.debug_lines()[-1] == "Hovered box: button play"
+    game.mouse.position = (0, 0)
+    assert game.debug_lines()[-1] == "Hovered box: -"

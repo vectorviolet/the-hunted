@@ -24,13 +24,14 @@ from typing import NamedTuple
 import pygame
 from pygamine import Debug
 
+import settings
 from entities import Platform, Player
 from menu import CREDITS_VIEW, PAGE_CREDITS, PANELS, Menu
 from renderer import GameRenderer
 from world import GameWorld
 
 SPRITE_COLOR = Debug.GIZMO_COLOR
-HITBOX_COLOR = (0, 200, 255)
+HITBOX_COLOR = settings.DEBUG_HITBOX
 HOVER_COLOR = Debug.HOVER_COLOR
 
 
@@ -56,7 +57,10 @@ def menu_boxes(
 ) -> list[Box]:
     """The menu page: panel, buttons and the players. While a countdown runs the page's
     buttons and panel are not drawn (nor clickable), so they have no outline either."""
-    boxes: list[Box] = []
+    # Last is topmost for `box_at`, so the order is Menu.draw()'s: players, then the page.
+    boxes = player_boxes("P1", p1)
+    if p2 is not None:
+        boxes += player_boxes("P2", p2)
     if countdown_idle:
         if menu.page in PANELS:
             boxes.append(Box(f"{menu.page} panel", PANELS[menu.page], SPRITE_COLOR))
@@ -66,9 +70,6 @@ def menu_boxes(
             Box(f"button {name}", rect, SPRITE_COLOR)
             for name, rect in menu.button_rects().items()
         ]
-    boxes += player_boxes("P1", p1)
-    if p2 is not None:
-        boxes += player_boxes("P2", p2)
     return boxes
 
 

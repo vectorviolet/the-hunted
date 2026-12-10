@@ -19,7 +19,14 @@ from menu import (
     SCROLL_STEP,
     Menu,
 )
-from debug_borders import Box, draw_boxes, game_boxes, level_select_boxes, menu_boxes
+from debug_borders import (
+    Box,
+    box_at,
+    draw_boxes,
+    game_boxes,
+    level_select_boxes,
+    menu_boxes,
+)
 from renderer import GameRenderer
 from world import GameWorld
 
@@ -258,6 +265,9 @@ class Game(Application):
                 f"Level: {self._current_level + 1}, platforms: "
                 f"{len(self._world.platforms)}, bullets: {len(self._world.bullets)}"
             )
+        assert self.mouse is not None
+        hovered = box_at(self._debug_boxes(), self.mouse.position)
+        lines.append(f"Hovered box: {hovered.name if hovered else '-'}")
         return lines
 
     def _debug_boxes(self) -> list[Box]:
