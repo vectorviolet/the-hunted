@@ -7,6 +7,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] – 2026-12-10
+
 ### Added
 
 - The menus show the game's version in the bottom-right corner (`v0.3.0` in a release, `v0.3.0-dev` from source): on the main menu, mode menu, credits, "Thanks for playing" popup and level select, never during the countdown or a round. It is Silkscreen in the palette's bone color on a dark plate, readable on every menu backdrop; the builds bundle `pyproject.toml` as the version's source ([devlog](docs/devlog/2026-11-29-version-label.md)).
