@@ -16,6 +16,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The mouse cursor is the operating system's (pygamine's hardware cursor) instead of a sprite drawn on the canvas, so it no longer lags a frame behind the mouse. Same three cursors (arrow, hand over buttons, grab while pressing), same size at every window size, same hotspots; in the browser it stays a drawn cursor. `src/cursor.py` is gone ([devlog](docs/devlog/2026-11-30-hardware-cursor.md)).
 - Updated pygamine: the F11 fullscreen toggle in the browser and the browser helpers now come from the engine (Hunted's own `src/util/web.py` and `cycle_window_mode` are gone). F11 shows a small "Fullscreen" / "Windowed" label at the bottom center, on desktop too, in a dark pill in the game's pixel font and palette (the engine anti-aliases the pill's text). The engine's private-window notice is off: the game has no saves.
 - Updated pygamine to 1.1.0: the engine holds the frame cap exactly (the game's 60 FPS runs at 60.0, not about 60.3), F2 shows debug borders and F1 a larger panel.
+- Updated pygamine to 2.0.0: nothing changes in the game itself; the engine fixes window handling (a saved window larger than the screen is ignored, the window is centered when leaving fullscreen).
 
 ### Development
 
