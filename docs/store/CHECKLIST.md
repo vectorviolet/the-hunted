@@ -12,7 +12,7 @@ run `uv run python scripts/gen_store.py gen`, then paste. The reasoning behind t
 | Short description or tagline | A goofy vampire-versus-peasant chase for one or two players. |
 | Classification | Games |
 | Kind of project | HTML |
-| Release status | Released (as of 0.3.0) |
+| Release status | Released (as of 0.4.0) |
 | Platforms | Windows, macOS, Linux, Web |
 | Genre | Platformer |
 | Tags (max 10) | 2D, AI Assisted, Arcade, Funny, Local Co-Op, Local multiplayer, Open Source, Pixel Art, Singleplayer, Vampire |
