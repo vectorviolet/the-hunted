@@ -8,7 +8,7 @@ architecture overview are in [CONTRIBUTING.md](CONTRIBUTING.md) and
 
 ## Gotchas
 
-- Unlike its sibling games, the Hunted does **not** use `PanelManager` / `PanelLoaderExt` / YAML
+- Unlike its sibling games, the Hunted does **not** use `PanelManager` / YAML
   config. UI is hand-rolled in `src/menu.py` and `src/renderer.py`, and configuration lives in
   `src/settings.py` as plain Python constants.
 - `src/pygamine/` is a git submodule shared by six projects: changes there propagate to all of
