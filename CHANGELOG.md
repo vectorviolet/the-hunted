@@ -15,11 +15,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The mouse cursor is the operating system's (pygamine's hardware cursor) instead of a sprite drawn on the canvas, so it no longer lags a frame behind the mouse. Same three cursors (arrow, hand over buttons, grab while pressing), same size at every window size, same hotspots; in the browser it stays a drawn cursor. `src/cursor.py` is gone ([devlog](docs/devlog/2026-11-30-hardware-cursor.md)).
 - Updated pygamine: the F11 fullscreen toggle in the browser and the browser helpers now come from the engine (Hunted's own `src/util/web.py` and `cycle_window_mode` are gone). F11 shows a small "Fullscreen" / "Windowed" label at the bottom center, on desktop too, in a dark pill in the game's pixel font and palette (the engine anti-aliases the pill's text). The engine's private-window notice is off: the game has no saves.
+- Updated pygamine to 1.1.0: the engine holds the frame cap exactly (the game's 60 FPS runs at 60.0, not about 60.3), F2 shows debug borders and F1 a larger panel.
 
 ### Development
 
+- A "Web smoke" workflow starts the browser bundle in headless Chrome on pushes to `main` and on demand (not a required check, not on pull requests); `uv run python -m pygamine.devtools.web_smoke` does the same locally.
+- The icon candidates moved from `scripts/icons/` to `art/icon/` (new `art/README.md`), so `scripts/` holds code only; `scripts/make_icon.py` reads them from there ([#47](https://github.com/vectorviolet/the-hunted/issues/47)).
 - Adopted pygamine's shared tooling ([#42](https://github.com/vectorviolet/the-hunted/issues/42)): the browser build, the store generator and drift check (`scripts/gen_store.py` is now only this game's config), the devlog index generator and the codespell word list now come from the engine, so their local copies are gone. The browser loader no longer draws Chrome's white focus frame around the game, and the web bundle ships PyYAML's license. The notice pill and the version label render hard-edged text through the engine's own options, the credits wrap with the engine's `wrap_text`, and the window icon is set through `Application(window_icon=...)`.
 - The itch.io page's settings live in `docs/store/store.yaml`; `scripts/gen_store.py` renders the description and a field-by-field checklist from it and checks it against the repo (the tests run `--check`), and a weekly workflow compares the public page with it and keeps one issue open while they differ. The macOS first-launch text now points to System Settings > Privacy & Security > Open Anyway, and the author link is LinkedIn ([devlog](docs/devlog/2026-11-28-store-settings-as-yaml.md)).
+- Docs: the itch.io description ends with a Support section linking to Buy Me a Coffee ([#51](https://github.com/vectorviolet/the-hunted/pull/51)).
 
 ## [0.3.0] – 2026-11-21
 
