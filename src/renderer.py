@@ -50,7 +50,8 @@ class GameRenderer:
 
     # ------------------------------------------------------------------ helpers
 
-    def _ground(self, style: str) -> Platform:
+    def ground(self, style: str) -> Platform:
+        """The ground strip of the level style `style` (built once, then shared)."""
         ground = self._grounds.get(style)
         if ground is None:
             ground = self._grounds[style] = Platform(
@@ -87,7 +88,7 @@ class GameRenderer:
     def draw_game(self, p1, p2, vampire, current_level: int, score_surfs) -> None:
         level = settings.LEVELS[current_level]
         self._window.blit(load_background(level["background"], self._size), (0, 0))
-        self._ground(level["style"]).draw(self._window)
+        self.ground(level["style"]).draw(self._window)
 
         for plat in self._world.platforms:
             plat.draw(self._window)
@@ -219,7 +220,7 @@ class GameRenderer:
         if thumb is None:
             lvl = settings.LEVELS[level]
             scene = load_background(lvl["background"], self._size).copy()
-            self._ground(lvl["style"]).draw(scene)
+            self.ground(lvl["style"]).draw(scene)
             for plat in level_platforms(level):
                 plat.draw(scene)
             height = width * self._world.window_h // self._world.window_w

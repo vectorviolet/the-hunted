@@ -123,6 +123,7 @@ src/input_handler.py   KeyboardInputHandler + AIInputHandler protocols
 src/menu.py            The menu pages (main, mode, credits, web popup): layout, buttons, scrolling
 src/credits.py         The credits text: credits_data.py, generated from assets/SOURCES.yaml
 src/renderer.py        Level-select + in-game drawing
+src/debug_borders.py   F2 outlines of the screens' own rects
 src/audio.py           Menu / game music
 src/settings.py        Physics, combat, the palette colors, and 3 level layouts (960x540 canvas)
 src/util/              Frozen-build resource path resolution, the browser check

@@ -11,6 +11,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The menus show the game's version in the bottom-right corner (`v0.3.0` in a release, `v0.3.0-dev` from source): on the main menu, mode menu, credits, "Thanks for playing" popup and level select, never during the countdown or a round. It is Silkscreen in the palette's bone color on a dark plate, readable on every menu backdrop; the builds bundle `pyproject.toml` as the version's source ([devlog](docs/devlog/2026-11-29-version-label.md)).
 
+- Debug mode: F2 outlines the game's own screens, which the engine can't find because the UI is drawn by hand: menu buttons and panels, level cards, the ground, platforms, shots and both players (sprite box in green, the hitbox the combat uses in cyan). The object under the mouse is thicker and yellow, with its name, position and size. F1 adds the screen, the menu page or level, and the platform and bullet counts to its panel. Nothing runs while the keys are off ([#49](https://github.com/vectorviolet/the-hunted/issues/49), [devlog](docs/devlog/2026-12-10-debug-borders.md)).
+
 ### Changed
 
 - The mouse cursor is the operating system's (pygamine's hardware cursor) instead of a sprite drawn on the canvas, so it no longer lags a frame behind the mouse. Same three cursors (arrow, hand over buttons, grab while pressing), same size at every window size, same hotspots; in the browser it stays a drawn cursor. `src/cursor.py` is gone ([devlog](docs/devlog/2026-11-30-hardware-cursor.md)).

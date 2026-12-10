@@ -19,6 +19,7 @@ src/menu.py            The menu pages (main, mode, credits, web popup): layout, 
 src/credits.py         The credits text, built from assets/SOURCES.yaml
 src/countdown.py       The pre-game countdown (3, 2, 1, GO) from the glyph art
 src/renderer.py        Level-select and in-game drawing
+src/debug_borders.py   F2 outlines of the screens' own rects (buttons, cards, players, platforms)
 src/background.py      load_background: the full-screen picture of a level or the menu
 src/pixelart.py        three_slice and nine_slice: platform strips and UI frames at any size
 src/buttons.py         Menu button images (iron art + the label in the UI font)

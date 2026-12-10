@@ -52,6 +52,11 @@ class Player:
         self.walk_right: list[pygame.Surface] = []
 
     @property
+    def rect(self) -> pygame.Rect:
+        """The sprite as `draw()` blits it (the hitbox is `hitbox`)."""
+        return pygame.Rect(int(self.x), int(self.y), self.width, self.height)
+
+    @property
     def control(self) -> str:
         return self._input.control
 
@@ -249,6 +254,10 @@ class Platform:
                 art = pygame.transform.scale(art, (width, height))
             cls._art_cache[key] = art
         return art
+
+    @property
+    def rect(self) -> pygame.Rect:
+        return pygame.Rect(self.x, self.y, self.width, self.height)
 
     def draw(self, surface: pygame.Surface) -> None:
         surface.blit(self.art, (self.x, self.y))

@@ -19,6 +19,7 @@ from menu import (
     SCROLL_STEP,
     Menu,
 )
+from debug_borders import Box, draw_boxes, game_boxes, level_select_boxes, menu_boxes
 from renderer import GameRenderer
 from world import GameWorld
 
@@ -237,6 +238,36 @@ class Game(Application):
                 self._current_level,
                 self._score_surfs,
             )
+
+    def draw_debug_borders(self) -> None:
+        """F2: outlines the rects of the current screen (see `debug_borders.py`)."""
+        assert self.mouse is not None
+        draw_boxes(self.window, self._debug_boxes(), self.mouse.position)
+
+    def debug_lines(self) -> list[str]:
+        """F1: the screen and how many of what it holds."""
+        lines = [f"Screen: {self._state}"]
+        if self._state == self.STATE_MENU:
+            lines.append(
+                f"Page: {self._menu.page}, buttons: {len(self._menu.button_rects())}"
+            )
+        elif self._state == self.STATE_LEVEL_SELECT:
+            lines.append(f"Level cards: {len(settings.LEVELS)}")
+        else:
+            lines.append(
+                f"Level: {self._current_level + 1}, platforms: "
+                f"{len(self._world.platforms)}, bullets: {len(self._world.bullets)}"
+            )
+        return lines
+
+    def _debug_boxes(self) -> list[Box]:
+        if self._state == self.STATE_MENU:
+            p2 = self._p2 if self._world.two_players else None
+            return menu_boxes(self._menu, self._countdown == IDLE, self._p1, p2)
+        if self._state == self.STATE_LEVEL_SELECT:
+            return level_select_boxes(self._renderer, len(settings.LEVELS))
+        style = settings.LEVELS[self._current_level]["style"]
+        return game_boxes(self._world, self._renderer.ground(style), self._p1, self._p2)
 
     def _draw_version_label(self) -> None:
         """The version in the bottom-right corner of a menu page, on a dark plate: the
