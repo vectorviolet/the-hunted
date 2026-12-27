@@ -21,6 +21,6 @@ concurrency:
 
 jobs:
   drift:
-    uses: vectorviolet/pygamine/.github/workflows/store-drift.yml@v2.0.0
+    uses: vectorviolet/pygamine/.github/workflows/store-drift.yml@v2.1.0
     with:
-      pygamine-ref: v2.0.0
+      pygamine-ref: v2.1.0

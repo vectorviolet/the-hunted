@@ -176,7 +176,7 @@ description:
           - "**Linux:** run `./hunted/hunted`."
   - heading: About this game
     blocks:
-      - p: "This is my first pygame project, kept as a learning artifact and polished up since. The code is open source (MIT) and built with Python and [pygame-ce](https://github.com/pygame-community/pygame-ce). The code, devlog and changelog are on [GitHub]({{repo}}); bug reports and ideas are welcome in its issues."
+      - p: "This is my first pygame project, kept as a learning artifact and polished up since. The code is open source (MIT) and built with Python and [pygame-ce](https://github.com/pygame-community/pygame-ce). The code, devlog and changelog are on [GitHub]({{repo}}); bug reports and ideas are welcome in its issues (in a downloaded build, **Settings → Logs** opens the folder with the log to attach)."
       - p: "**AI disclosure:** the art is AI-generated with OpenAI Codex image generation and cleaned up to one shared pixel-art palette. Claude Code was a coding assistant. The music and sounds are CC0 packs, not AI. Game design, art direction, playtesting and review are mine."
   - heading: Credits
     blocks:

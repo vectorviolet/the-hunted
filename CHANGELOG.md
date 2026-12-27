@@ -7,6 +7,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Session logs: the desktop builds write one log file per session (with the traceback after a crash), show a message box when the game crashes and a notice on the next start. A new SETTINGS button in the main menu's bottom-left corner opens a page with LOGS, which opens the logs folder; the browser build logs to its console and has no such button ([#57](https://github.com/vectorviolet/the-hunted/issues/57), [devlog](docs/devlog/2026-12-27-session-logs.md)).
+
+### Changed
+
+- Updated pygamine to 2.1.0, which adds the session logs.
+
 ## [0.4.0] – 2026-12-10
 
 ### Added

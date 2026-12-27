@@ -25,6 +25,7 @@ PR. "Owner" is the project owner; "Claude" is the Claude Code session that imple
 | 2026-11-29 | [The version in the menus](2026-11-29-version-label.md) | UI | #38 |
 | 2026-11-30 | [The hardware cursor](2026-11-30-hardware-cursor.md) | UI | #44, PR #45 |
 | 2026-12-10 | [Debug borders on F2](2026-12-10-debug-borders.md) | Tooling | #49, PR #54 |
+| 2026-12-27 | [Session logs and a Logs button](2026-12-27-session-logs.md) | Tooling, UI | #57 |
 <!-- index:end -->
 
 ## Adding an entry

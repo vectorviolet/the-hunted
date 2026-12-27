@@ -30,7 +30,7 @@ My first-ever pygame project — kept here as a learning artifact. A goofy couch
 
 ### Menu
 
-**PLAY** opens the mode menu (**VS AI**, **PVP**, **BACK**); picking a mode starts the countdown and then the level select. **CREDITS** shows everyone whose work is in the game, and **EXIT** quits (in the browser it shows a "Thanks for playing" popup). **BACK** and Esc go up one page.
+**PLAY** opens the mode menu (**VS AI**, **PVP**, **BACK**); picking a mode starts the countdown and then the level select. **CREDITS** shows everyone whose work is in the game, and **EXIT** quits (in the browser it shows a "Thanks for playing" popup). **SETTINGS**, in the bottom-left corner on desktop, holds the **LOGS** button (see [Logs](#logs)). **BACK** and Esc go up one page.
 
 ### Screenshots
 
@@ -69,6 +69,19 @@ Grab a ready-to-play build for your OS from [itch.io](https://umutcanekinci.itch
 > Windows SmartScreen: the app is unsigned, so the first launch shows **"Windows protected your PC."** Click **More info → Run anyway**. This is Microsoft's download-reputation check, not a virus warning — brand-new unsigned executables always trigger it. The installer is unsigned too and shows the same warning.
 
 **In the browser.** Play it on [itch.io](https://umutcanekinci.itch.io/the-hunted) without installing anything (desktop browser with a keyboard; the game is 960x540, so use the fullscreen button; click the page to start; F11 toggles fullscreen). The same build is attached to each GitHub release as `hunted-web.zip`; to build and test it yourself see [CONTRIBUTING.md](CONTRIBUTING.md#browser-build).
+
+## Logs
+
+The game writes a log of each session: what was played, and the traceback if it crashed. If something goes wrong, send the newest file with your bug report. **SETTINGS > LOGS** opens the folder:
+
+| Running | Folder |
+|---|---|
+| Windows build | `%APPDATA%\VectorViolet\the-hunted\logs` |
+| macOS build | `~/Library/Application Support/VectorViolet/the-hunted/logs` |
+| Linux build | `~/.local/share/VectorViolet/the-hunted/logs` (under `$XDG_DATA_HOME` if set) |
+| From source | `logs/` in the project folder |
+
+The browser build writes no files; its log is in the browser's console. The newest 10 sessions are kept, and nothing is uploaded.
 
 ## Requirements (from source)
 

@@ -1,9 +1,11 @@
+import logging
 import random
 
 import pygame
 from pygamine import Application, PillStyle, VersionLabelStyle, web
 from pygamine import Mouse
 from pygamine import SplashScreen, standard_splash_media
+from pygamine.app import logs
 import settings
 from audio import AudioManager
 from combat import CombatSystem
@@ -15,6 +17,7 @@ from menu import (
     PAGE_CREDITS,
     PAGE_MAIN,
     PAGE_MODE,
+    PAGE_SETTINGS,
     PAGE_THANKS,
     SCROLL_STEP,
     Menu,
@@ -30,6 +33,7 @@ from debug_borders import (
 from renderer import GameRenderer
 from world import GameWorld
 
+logger = logging.getLogger(__name__)
 
 LEFT_BUTTON = 1  # the only mouse button that presses menu buttons and level cards
 
@@ -188,6 +192,8 @@ class Game(Application):
     def _handle_core_event(self, event: pygame.event.Event) -> None:
         # Closing the window always quits, from any page or state; only Esc goes back.
         if event.type == pygame.QUIT:
+            if self._state == self.STATE_GAME:
+                self._log_match_end()
             super().on_exit_request()
         else:
             super()._handle_core_event(event)
@@ -196,6 +202,7 @@ class Game(Application):
         """Esc: go back one page, like a BACK button. On the main
         menu that is EXIT. In the game it returns to the main menu."""
         if self._state == self.STATE_GAME:
+            self._log_match_end()
             self._audio.stop_game()
             self._world.bullets.clear()
             self._back_to_menu(PAGE_MAIN)
@@ -313,16 +320,23 @@ class Game(Application):
         if name == "back":
             self._menu_back()
         elif page == PAGE_MAIN:
-            if name == "play":
-                self._menu.go_to(PAGE_MODE)
-            elif name == "credits":
-                self._menu.go_to(PAGE_CREDITS)
-            else:
-                self._exit_game()
+            self._press_main_button(name)
+        elif page == PAGE_SETTINGS:
+            logs.open_logs_folder()
         elif page == PAGE_MODE:
             self._start_mode(two_players=name == "pvp")
         else:  # the popup's "leave a comment or rating" link
             web.open_in_new_tab(settings.ITCH_URL)
+
+    def _press_main_button(self, name: str) -> None:
+        if name == "play":
+            self._menu.go_to(PAGE_MODE)
+        elif name == "credits":
+            self._menu.go_to(PAGE_CREDITS)
+        elif name == "settings":
+            self._menu.go_to(PAGE_SETTINGS)
+        else:
+            self._exit_game()
 
     def _start_mode(self, two_players: bool) -> None:
         """VS AI or PVP was picked: set the controls and start the countdown."""
@@ -424,6 +438,15 @@ class Game(Application):
 
         self.mouse.set_cursor_state(settings.CURSOR_ARROW)
         self._state = self.STATE_GAME
+        logger.info(
+            "Match started: %s on %s, P%d is the vampire",
+            "PVP" if self._world.two_players else "VS AI",
+            settings.LEVELS[self._current_level]["name"],
+            1 if vampire is self._p1 else 2,
+        )
+
+    def _log_match_end(self) -> None:
+        logger.info("Match ended: score P1 %d, P2 %d", self._p1.score, self._p2.score)
 
     def _update_game(self) -> None:
         self._p1.update()
@@ -432,6 +455,13 @@ class Game(Application):
         winner = self._combat.resolve(self._vampire, self._peasant)
         if winner is not None:
             winner.score += 1
+            logger.info(
+                "Round won by P%d (%s), score P1 %d, P2 %d",
+                1 if winner is self._p1 else 2,
+                "vampire" if winner is self._vampire else "peasant",
+                self._p1.score,
+                self._p2.score,
+            )
             self._vampire, self._peasant = self._combat.begin_round(
                 self._vampire, self._p1, self._p2
             )

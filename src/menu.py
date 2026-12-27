@@ -1,5 +1,6 @@
 import pygame
 from pygamine import Mouse, wrap_text
+from pygamine.app import logs
 
 from background import load_background
 from buttons import (
@@ -19,6 +20,7 @@ from settings import BONE, GROUND_Y
 
 # The pages of the menu (Menu.page).
 PAGE_MAIN, PAGE_MODE, PAGE_CREDITS, PAGE_THANKS = "main", "mode", "credits", "thanks"
+PAGE_SETTINGS = "settings"
 
 IDLE = (
     100  # Game's countdown value while no countdown runs: the page and its buttons show
@@ -27,17 +29,27 @@ IDLE = (
 # Each page's buttons: name -> (label, rect). The two stacked pages share three slots.
 _SLOT_TOPS = (150, 214, 278)
 _RATE_SIZE = (440, 44)  # the popup's wide "leave a comment or rating" button
-_RATE_FONT = 16
+# The main menu's SETTINGS sits in the bottom-left corner, mirroring the version label, so
+# the three centered buttons stay where they are and no BACK lands on EXIT.
+_SETTINGS_RECT = pygame.Rect(8, settings.VIRTUAL_H - 44, 132, 36)
+_SMALL_SIZES = (_RATE_SIZE, _SETTINGS_RECT.size)  # buttons with the smaller label
+_SMALL_FONT = 16
 BUTTONS: dict[str, dict[str, tuple[str, pygame.Rect]]] = {
     PAGE_MAIN: {
         "play": ("PLAY", centered_button_rect(_SLOT_TOPS[0])),
         "credits": ("CREDITS", centered_button_rect(_SLOT_TOPS[1])),
         "exit": ("EXIT", centered_button_rect(_SLOT_TOPS[2])),
+        "settings": ("SETTINGS", _SETTINGS_RECT),
     },
     PAGE_MODE: {
         "vs_ai": ("VS AI", centered_button_rect(_SLOT_TOPS[0])),
         "pvp": ("PVP", centered_button_rect(_SLOT_TOPS[1])),
         # Not in EXIT's slot: a double-click on BACK must not land on EXIT.
+        "back": ("BACK", centered_button_rect(342)),
+    },
+    PAGE_SETTINGS: {
+        "logs": ("LOGS", centered_button_rect(_SLOT_TOPS[0])),
+        # The mode menu's BACK slot, clear of the main menu's EXIT.
         "back": ("BACK", centered_button_rect(342)),
     },
     PAGE_CREDITS: {"back": ("BACK", centered_button_rect(352))},
@@ -46,13 +58,23 @@ BUTTONS: dict[str, dict[str, tuple[str, pygame.Rect]]] = {
         "back": ("BACK", centered_button_rect(330)),
     },
 }
+# Hidden where there is no logs folder to open (the web): LOGS, and SETTINGS, whose page
+# holds nothing else.
+_LOGS_BUTTONS = {(PAGE_MAIN, "settings"), (PAGE_SETTINGS, "logs")}
 TITLES = {
     PAGE_MAIN: "The Hunted",
     PAGE_MODE: "The Hunted",
+    PAGE_SETTINGS: "Settings",
     PAGE_CREDITS: "Credits",
     PAGE_THANKS: "Thanks for playing!",
 }
-TITLE_CENTERS = {PAGE_MAIN: 80, PAGE_MODE: 80, PAGE_CREDITS: 72, PAGE_THANKS: 152}
+TITLE_CENTERS = {
+    PAGE_MAIN: 80,
+    PAGE_MODE: 80,
+    PAGE_SETTINGS: 80,
+    PAGE_CREDITS: 72,
+    PAGE_THANKS: 152,
+}
 THANKS_LINE = "Enjoyed The Hunted? Tell us what you think."
 
 # The panels (images/ui/panel.png) behind the credits and the popup; both end above the
@@ -74,8 +96,8 @@ TITLE_FONT_SIZE, TEXT_FONT_SIZE = (
 
 
 class Menu:
-    """The main menu and its pages: PLAY / CREDITS / EXIT, the mode menu, the credits and the
-    web build's "Thanks for playing" popup. `Game` decides what a click does; the menu knows the
+    """The main menu and its pages: PLAY / CREDITS / EXIT / SETTINGS, the mode menu, the
+    settings, the credits and the web build's "Thanks for playing" popup. `Game` decides what a click does; the menu knows the
     layout, the hover state and the scrolling, and draws the current `page`."""
 
     def __init__(self, window_w: int, window_h: int, mouse: Mouse) -> None:
@@ -119,7 +141,7 @@ class Menu:
 
     @staticmethod
     def _make_buttons(size: tuple[int, int], label: str) -> dict[int, pygame.Surface]:
-        font_size = _RATE_FONT if size == _RATE_SIZE else BUTTON_FONT
+        font_size = _SMALL_FONT if size in _SMALL_SIZES else BUTTON_FONT
         return {
             state: make_button(state, size, label, font_size)
             for state in (BTN_NORMAL, BTN_PRESSED, BTN_HOVER)
@@ -164,8 +186,13 @@ class Menu:
         self._hover = self._pressed = None
 
     def button_rects(self) -> dict[str, pygame.Rect]:
-        """The current page's buttons by name."""
-        return {name: rect for name, (_, rect) in BUTTONS[self.page].items()}
+        """The current page's buttons by name, without the ones hidden here."""
+        can_open = logs.can_open_logs_folder()
+        return {
+            name: rect
+            for name, (_, rect) in BUTTONS[self.page].items()
+            if can_open or (self.page, name) not in _LOGS_BUTTONS
+        }
 
     def button_at(self, pos) -> str | None:
         """The name of the current page's button under `pos`, if any."""
