@@ -60,11 +60,16 @@ string constants:
 State changes happen inside the handlers; for example `_update_menu` moves to level select when
 the countdown ends.
 
-`STATE_MENU` has pages (`Menu.page`): the main menu (PLAY, CREDITS, EXIT), the mode menu (VS AI,
-PVP, BACK), the credits and, in the browser build only, the "Thanks for playing" popup. `Menu`
+`STATE_MENU` has pages (`Menu.page`): the main menu (PLAY, CREDITS, EXIT, SETTINGS), the mode menu (VS AI,
+PVP, BACK), the settings (LOGS, BACK), the credits and, in the browser build only, the "Thanks for
+playing" popup. SETTINGS and LOGS show only where there is a logs folder to open (not on the web). `Menu`
 knows the layout and draws; `Game` decides what a click does. BACK and Esc go one page up (the
 level select's BACK goes to the mode menu); on the main menu desktop EXIT and Esc quit, while the
 browser build opens the popup because it can't close its tab.
+
+Both entry points start pygamine's session log (`pygamine.app.logs.setup()`) before the game is
+imported; the desktop one also runs through `logs.run_guarded()` for the crash report. `Game` logs
+each match's start, rounds and end.
 
 ## Subsystems
 

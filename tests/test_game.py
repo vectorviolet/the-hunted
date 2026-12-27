@@ -22,6 +22,7 @@ from menu import (
     PAGE_CREDITS,
     PAGE_MAIN,
     PAGE_MODE,
+    PAGE_SETTINGS,
     PAGE_THANKS,
     SCROLL_STEP,
 )
@@ -336,7 +337,7 @@ def test_closing_the_window_always_quits(game, monkeypatch, where):
 def test_a_back_button_never_sits_on_the_exit_button_of_the_page_it_leads_to(game):
     # A double-click on BACK must not land on the next page's EXIT (or start a mode).
     exit_rect = BUTTONS[PAGE_MAIN]["exit"][1]
-    for page in (PAGE_MODE, PAGE_CREDITS, PAGE_THANKS):
+    for page in (PAGE_MODE, PAGE_SETTINGS, PAGE_CREDITS, PAGE_THANKS):
         assert not BUTTONS[page]["back"][1].colliderect(exit_rect), page
     mode_rects = [rect for _, rect in BUTTONS[PAGE_MODE].values()]
     assert not any(game._renderer.back_rect().colliderect(r) for r in mode_rects)

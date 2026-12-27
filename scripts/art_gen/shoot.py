@@ -4,6 +4,9 @@
 
 Writes scripts/art_gen/work/<prefix>_{menu,mode,credits,countdown,level_select,level0,level1,level2}.png
 (default prefix "after"). Run from the repo root.
+
+The menu is the desktop build's (with SETTINGS), and no frame has the version label: a source
+run's "-dev" version doesn't belong in the README and store media.
 """
 
 import os
@@ -21,6 +24,8 @@ OUT = Path("scripts/art_gen/work")
 
 
 def main(prefix: str) -> None:
+    from pygamine.app import logs
+
     import settings
     from menu import PAGE_CREDITS, PAGE_MAIN, PAGE_MODE
     from entities import Projectile, level_platforms
@@ -28,6 +33,9 @@ def main(prefix: str) -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     game = Game()
+    # SETTINGS shows where there is a logs folder to open; no log is started here.
+    logs.can_open_logs_folder = lambda: True
+    game._draw_version_label = lambda: None
 
     def save(name: str) -> None:
         game.draw()
